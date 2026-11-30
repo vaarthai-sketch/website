@@ -131,7 +131,7 @@ export const getEventsData = (): ChurchEvent[] => [
     organizer: "Pastor Weslyn (0423 424 948)",
     englishOrganizer: "Pastor Weslyn (0423 424 948)",
     organizerEmail: "pastor@vaarthai.org.au",
-    image: "/hero-bg.jpg",
+    image: "/event-christmas-series-og.jpg",
     youtubeVideoId: "nnevIyxP7MM",
     isFeatured: true
   },
@@ -210,7 +210,7 @@ export const getEventsData = (): ChurchEvent[] => [
     organizer: "Pastor Weslyn (0423 424 948)",
     englishOrganizer: "Pastor Weslyn (0423 424 948)",
     organizerEmail: "pastor@vaarthai.org.au",
-    image: "/hero-bg.jpg",
+    image: "/event-christmas-day-og.jpg",
   },
   {
     id: "new-year-watchnight-service-2026",
@@ -244,7 +244,8 @@ export const getEventsData = (): ChurchEvent[] => [
     organizer: "Pastor Weslyn (0423 424 948)",
     englishOrganizer: "Pastor Weslyn (0423 424 948)",
     organizerEmail: "pastor@vaarthai.org.au",
-    image: "/hero-bg.jpg",
+    image: "/event-watchnight-og.jpg",
+    imageHasText: true,
   }
 ];
 

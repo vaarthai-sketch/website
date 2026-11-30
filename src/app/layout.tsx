@@ -75,7 +75,7 @@ export const metadata: Metadata = {
     siteName: "Vaarthai Evangelical Church Inc | Tamil Church in Brisbane",
     images: [
       {
-        url: "/opengraph-image.jpg",
+        url: "/opengraph-image.jpg?v=christmas2026",
         width: 1200,
         height: 630,
         alt: `${churchConfig.name} - Tamil Church in Brisbane`
@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `Tamil Church in Brisbane | Vaarthai Evangelical Church Inc`,
     description: `Welcome to Vaarthai Evangelical Church Inc — a welcoming Tamil Church in Brisbane. Join us for Sunday worship at 10:00 AM!`,
-    images: ["/opengraph-image.jpg"],
+    images: ["/opengraph-image.jpg?v=christmas2026"],
   },
   robots: {
     index: true,
