@@ -39,11 +39,12 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
   const location = isEn ? event.englishLocation || event.location : event.location;
   const description = isEn ? event.englishDescription || event.description : event.description;
 
+  const endDateStr = event.endDate || event.date;
   const dtStartUtc = toUtcCalendarStamp(event.date, event.startTimeIso, "073000");
-  const dtEndUtc = toUtcCalendarStamp(event.date, event.endTimeIso, "110000");
+  const dtEndUtc = toUtcCalendarStamp(endDateStr, event.endTimeIso, "110000");
 
   const startIso = `${event.date}T${event.startTimeIso || "10:00:00+10:00"}`;
-  const endIso = `${event.date}T${event.endTimeIso || "12:00:00+10:00"}`;
+  const endIso = `${endDateStr}T${event.endTimeIso || "12:00:00+10:00"}`;
 
   const googleUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     title

@@ -77,8 +77,9 @@ export const JsonLd: React.FC<JsonLdProps> = ({ type, data }) => {
     };
   } else if (type === "event" && data) {
     const event = data as ChurchEvent;
+    const endDateStr = event.endDate || event.date;
     const startDateTime = `${event.date}T${event.startTimeIso || "10:00:00+10:00"}`;
-    const endDateTime = `${event.date}T${event.endTimeIso || "12:00:00+10:00"}`;
+    const endDateTime = `${endDateStr}T${event.endTimeIso || "12:00:00+10:00"}`;
     const imageUrl =
       event.image && event.image.startsWith("http")
         ? event.image
