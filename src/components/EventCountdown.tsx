@@ -34,6 +34,25 @@ function calculateTimeLeft(targetIso: string): TimeLeft {
   };
 }
 
+function formatTargetLabel(targetIso: string, isEn: boolean): string {
+  const parsed = new Date(targetIso);
+  if (isNaN(parsed.getTime())) return "";
+  const datePart = parsed.toLocaleDateString(isEn ? "en-AU" : "ta-IN", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Australia/Brisbane",
+  });
+  const timePart = parsed.toLocaleTimeString(isEn ? "en-AU" : "ta-IN", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "Australia/Brisbane",
+  });
+  return isEn ? `${datePart} at ${timePart} (Brisbane)` : `${datePart} · ${timePart}`;
+}
+
 export const EventCountdown: React.FC<EventCountdownProps> = ({ targetIso, isEn = true }) => {
   const [mounted, setMounted] = useState(false);
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
@@ -53,15 +72,17 @@ export const EventCountdown: React.FC<EventCountdownProps> = ({ targetIso, isEn 
     return () => clearInterval(timer);
   }, [targetIso]);
 
+  const targetLabel = formatTargetLabel(targetIso, isEn);
+
   if (!mounted) {
     return (
       <div className="bg-gradient-to-r from-[#2A0B14] via-[#0F172A] to-[#2A0B14] border border-accent/40 rounded-xl p-5 text-white shadow-md">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-accent-light text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-4 h-4 text-accent" />
-            <span>{isEn ? "Countdown to Carolights '26" : "Carolights '26 நிகழ்விற்கு இன்னும்"}</span>
+            <span>{isEn ? "Countdown to Service" : "நிகழ்விற்கு இன்னும்"}</span>
           </div>
-          <span className="text-xs text-stone-300">28 Nov 2026 · 5:30 PM</span>
+          <span className="text-xs text-stone-300">{targetLabel}</span>
         </div>
       </div>
     );
@@ -72,8 +93,8 @@ export const EventCountdown: React.FC<EventCountdownProps> = ({ targetIso, isEn 
       <div className="bg-gradient-to-r from-[#2A0B14] via-[#0F172A] to-[#2A0B14] border border-accent/40 rounded-xl p-5 text-white shadow-md text-center">
         <p className="font-heading text-lg font-bold text-accent-light">
           {isEn
-            ? "Carolights '26 is Live / Completed — Thank you for celebrating with us!"
-            : "Carolights '26 கிறிஸ்துமஸ் கொண்டாட்டம் ஆரம்பமானது!"}
+            ? "This service has started / completed — Thank you for worshipping with us!"
+            : "இந்த சிறப்பு ஆராதனை ஆரம்பமானது!"}
         </p>
       </div>
     );
@@ -97,12 +118,10 @@ export const EventCountdown: React.FC<EventCountdownProps> = ({ targetIso, isEn 
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-accent-light text-xs font-bold uppercase tracking-widest">
             <Sparkles className="w-3.5 h-3.5 text-accent" />
-            <span>{isEn ? "Countdown to Celebration" : "கொண்டாட்டத்திற்கு இன்னும்"}</span>
+            <span>{isEn ? "Countdown to Service" : "ஆராதனைக்கு இன்னும்"}</span>
           </div>
           <p className="text-xs sm:text-sm text-stone-200 font-medium">
-            {isEn
-              ? "Saturday, 28 November 2026 at 5:30 PM (Brisbane)"
-              : "சனிக்கிழமை, 28 நவம்பர் 2026 · மாலை 5:30 மணி"}
+            {targetLabel}
           </p>
         </div>
 

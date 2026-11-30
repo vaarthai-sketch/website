@@ -39,19 +39,32 @@ export interface ChurchEvent {
   imageHasText?: boolean;
 }
 
+function formatLocalYmd(d: Date): string {
+  const year = d.getFullYear();
+  const monthStr = String(d.getMonth() + 1).padStart(2, '0');
+  const dayStr = String(d.getDate()).padStart(2, '0');
+  return `${year}-${monthStr}-${dayStr}`;
+}
+
+function getBrisbaneNow(): Date {
+  const now = new Date();
+  const brisbaneTimeStr = now.toLocaleString("en-US", { timeZone: "Australia/Brisbane" });
+  return new Date(brisbaneTimeStr);
+}
+
 function getNextSunday(): string {
-  const today = new Date();
+  const today = getBrisbaneNow();
   const d = new Date(today);
   d.setDate(today.getDate() + ((7 + 0 - today.getDay()) % 7));
-  return d.toISOString().split('T')[0];
+  return formatLocalYmd(d);
 }
 
 function getNextWednesday(): string {
-  const today = new Date();
+  const today = getBrisbaneNow();
   const d = new Date(today);
   d.setDate(today.getDate() + ((7 + 3 - today.getDay()) % 7));
   // Keep it as today if today is Wednesday. It will roll over to the next Wednesday on Thursday morning.
-  return d.toISOString().split('T')[0];
+  return formatLocalYmd(d);
 }
 
 function getNextFourthSunday(): string {
