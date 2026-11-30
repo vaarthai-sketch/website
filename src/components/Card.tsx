@@ -5,6 +5,7 @@ import { Sermon } from "@/data/sermons";
 import { ChurchEvent } from "@/data/events";
 import { Ministry } from "@/data/ministries";
 import { StaffMember } from "@/data/staff";
+import { ChristmasVideoStage, ChristmasDayServiceBanner } from "@/components/ChristmasDecor";
 
 // Helper to render placeholder illustration using CSS gradients matching our theme
 const ImagePlaceholder: React.FC<{ type: string; title: string; subtitle?: string }> = ({ type, title, subtitle }) => {
@@ -198,19 +199,11 @@ export const EventCard: React.FC<{ event: ChurchEvent; view?: "grid" | "list"; b
 
   return (
     <div className="group bg-white rounded-lg overflow-hidden border border-border shadow-sm hover:shadow-md transition-all duration-300 flex flex-col h-full">
-      <div className={`${event.imageHasText || event.youtubeVideoId ? "h-64" : "h-48"} w-full relative overflow-hidden bg-neutral-light`}>
+      <div className={`${event.imageHasText || event.youtubeVideoId || event.id === "christmas-service-2026" ? "h-64" : "h-48"} w-full relative overflow-hidden bg-neutral-light`}>
         {event.youtubeVideoId ? (
-          <iframe
-            width="100%"
-            height="100%"
-            src={`https://www.youtube.com/embed/${event.youtubeVideoId}?rel=0`}
-            title={displayTitle}
-            loading="lazy"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            className="w-full h-full"
-          ></iframe>
+          <ChristmasVideoStage videoId={event.youtubeVideoId} title={displayTitle} compact />
+        ) : event.id === "christmas-service-2026" ? (
+          <ChristmasDayServiceBanner isEn={isEn} compact />
         ) : event.image && event.image.startsWith("/") ? (
           <img 
             src={event.image} 

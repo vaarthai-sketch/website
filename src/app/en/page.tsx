@@ -8,6 +8,7 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 
 import { buildMetadata } from '@/lib/seo';
 import { FaqSchema } from '@/components/StructuredData';
+import { ChristmasHeroDecor, ChristmasHomeSeasonBanner } from '@/components/ChristmasDecor';
 
 export const metadata = buildMetadata({
   locale: 'en',
@@ -66,6 +67,7 @@ export default function EnglishHomePage() {
         {/* Background Visual Patterns */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#C5A059_1px,transparent_1px)] [background-size:24px_24px] mix-blend-overlay"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-accent/5 blur-[120px] pointer-events-none"></div>
+        <ChristmasHeroDecor />
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -167,6 +169,9 @@ export default function EnglishHomePage() {
           </div>
         </div>
       </section>
+
+      {/* CHRISTMAS SEASON RIBBON */}
+      <ChristmasHomeSeasonBanner isEn={true} />
 
       {/* 2. WELCOME SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

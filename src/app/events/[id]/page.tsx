@@ -7,6 +7,7 @@ import { EventRegistrationForm } from "@/components/EventRegistrationForm";
 import { AddCalendarButton } from "@/components/AddCalendarButton";
 import { EventCountdown } from "@/components/EventCountdown";
 import { JsonLd } from "@/components/JsonLd";
+import { ChristmasHeroDecor, ChristmasVideoStage, ChristmasDayServiceBanner } from "@/components/ChristmasDecor";
 import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -63,11 +64,16 @@ export default async function EventDetailPage({ params }: PageProps) {
       <JsonLd type="event" data={event} />
 
       {/* 1. Header Navigation Bar */}
-      <section className="bg-neutral-light/50 border-b border-border py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className={`${event.id === "christmas-service-2026" || event.youtubeVideoId ? "bg-gradient-to-r from-[#3B0A18] via-[#1B2A1E] to-[#3B0A18] border-b border-[#C5A059]/40 text-white relative overflow-hidden py-5" : "bg-neutral-light/50 border-b border-border py-4"}`}>
+        {(event.id === "christmas-service-2026" || event.youtubeVideoId) && <ChristmasHeroDecor />}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <Link
             href="/events"
-            className="text-sm font-semibold text-primary hover:text-accent inline-flex items-center gap-1.5 transition-colors"
+            className={`text-sm font-semibold inline-flex items-center gap-1.5 transition-colors ${
+              event.id === "christmas-service-2026" || event.youtubeVideoId
+                ? "text-[#FDE68A] hover:text-white"
+                : "text-primary hover:text-accent"
+            }`}
           >
             <ArrowLeft className="w-4 h-4" /> நிகழ்வுகள் நாட்காட்டிக்குத் திரும்ப
           </Link>
@@ -94,21 +100,13 @@ export default async function EventDetailPage({ params }: PageProps) {
               <EventCountdown targetIso={targetIso} isEn={false} />
             )}
 
-            {/* Cover image, YouTube Video, or Full Flyer Poster */}
+            {/* Cover image, YouTube Video with Christmas Stage, Christmas Day Banner, or Full Flyer Poster */}
             {event.youtubeVideoId ? (
-              <div className="aspect-video w-full rounded-xl overflow-hidden shadow-lg border border-accent/30 bg-black">
-                <iframe
-                  width="100%"
-                  height="100%"
-                  src={`https://www.youtube.com/embed/${event.youtubeVideoId}?rel=0`}
-                  title={event.title}
-                  loading="lazy"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="w-full h-full"
-                ></iframe>
+              <div className="w-full rounded-xl overflow-hidden shadow-lg border-2 border-[#C5A059]/50">
+                <ChristmasVideoStage videoId={event.youtubeVideoId} title={event.title} />
               </div>
+            ) : event.id === "christmas-service-2026" ? (
+              <ChristmasDayServiceBanner isEn={false} />
             ) : event.image && event.image.startsWith("/") ? (
               event.imageHasText ? (
                 <div className="w-full rounded-xl overflow-hidden shadow-lg border border-accent/30 bg-gradient-to-b from-[#2A0B14] via-[#131C31] to-[#0F172A] p-3 sm:p-6 flex justify-center">
@@ -144,11 +142,11 @@ export default async function EventDetailPage({ params }: PageProps) {
             )}
 
             {event.scripture && (
-              <div className="bg-[#0F172A] text-white p-6 rounded-xl border border-primary-light/30 space-y-2 shadow-sm">
-                <div className="flex items-center gap-2 text-accent-light font-bold text-xs uppercase tracking-wider">
+              <div className={`${event.id === "christmas-service-2026" || event.youtubeVideoId ? "bg-gradient-to-r from-[#3B0A18] via-[#1B2A1E] to-[#3B0A18] border-[#C5A059]/50" : "bg-[#0F172A] border-primary-light/30"} text-white p-6 rounded-xl border space-y-2 shadow-sm`}>
+                <div className="flex items-center gap-2 text-[#FDE047] font-bold text-xs uppercase tracking-wider">
                   <BookOpen className="w-4 h-4" /> வேத வசனம்
                 </div>
-                <p className="font-serif text-base sm:text-lg leading-relaxed text-stone-200">
+                <p className="font-serif text-base sm:text-lg leading-relaxed text-stone-100">
                   {event.scripture}
                 </p>
               </div>

@@ -5,6 +5,7 @@ import { Grid, List, Calendar, MapPin, Clock, Search, RefreshCw, AlertCircle } f
 import { getEventsData } from "@/data/events";
 import { EventCard } from "@/components/Card";
 import { Button } from "@/components/Button";
+import { ChristmasHeroDecor, ChristmasVideoStage } from "@/components/ChristmasDecor";
 
 export default function EventsPage(props: any) {
   const basePrefix = props.basePrefix || "";
@@ -86,6 +87,7 @@ export default function EventsPage(props: any) {
         <div className="absolute inset-0 bg-[#0F172A]/75 mix-blend-multiply"></div>
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-transparent to-[#0F172A]/50"></div>
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] mix-blend-overlay"></div>
+        <ChristmasHeroDecor />
         <div className="max-w-4xl mx-auto px-4 relative z-10 space-y-3">
           <h1 className="font-serif text-4xl md:text-5xl font-black">
             {isEn ? "Upcoming Events" : "எதிர்வரும் நிகழ்வுகள்"}
@@ -109,21 +111,14 @@ export default function EventsPage(props: any) {
             const displayFeaturedCat = isEn ? (featuredEvent.englishCategory || featuredEvent.category) : featuredEvent.category;
 
             return (
-              <div key={featuredEvent.id} className="border border-accent/20 rounded-xl overflow-hidden bg-white shadow-sm flex flex-col lg:flex-row">
-                {/* Visual placeholder, YouTube video embed, or real image */}
-                <div className="lg:w-1/2 aspect-video lg:aspect-auto min-h-[320px] bg-gradient-to-br from-[#0F172A] to-[#020617] flex flex-col justify-between text-white relative overflow-hidden">
+              <div key={featuredEvent.id} className="border-2 border-[#C5A059]/45 rounded-xl overflow-hidden bg-white shadow-md flex flex-col lg:flex-row">
+                {/* Visual placeholder, Christmas-themed YouTube video stage, or real image */}
+                <div className="lg:w-1/2 min-h-[320px] bg-gradient-to-br from-[#0F172A] to-[#020617] flex flex-col justify-between text-white relative overflow-hidden">
                   {featuredEvent.youtubeVideoId ? (
-                    <iframe
-                      width="100%"
-                      height="100%"
-                      src={`https://www.youtube.com/embed/${featuredEvent.youtubeVideoId}?rel=0`}
+                    <ChristmasVideoStage
+                      videoId={featuredEvent.youtubeVideoId}
                       title={displayFeaturedTitle}
-                      loading="lazy"
-                      frameBorder="0"
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      allowFullScreen
-                      className="absolute inset-0 w-full h-full"
-                    ></iframe>
+                    />
                   ) : featuredEvent.image && featuredEvent.image.startsWith("/") ? (
                     <>
                       <img src={featuredEvent.image} alt={displayFeaturedTitle} className={`absolute inset-0 w-full h-full ${featuredEvent.imageHasText ? 'object-contain bg-black' : 'object-cover'}`} />
