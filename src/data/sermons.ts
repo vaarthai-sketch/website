@@ -29,6 +29,31 @@ export interface Sermon {
 
 export const sermonsData: Sermon[] = [
   {
+    id: "his-name-shall-be-part-1-wonderful-counsellor",
+    title: "அதிசயமான ஆலோசனைக் கர்த்தா | Wonderful Counsellor — அவர் நாமம் · பகுதி 1",
+    englishTitle: "Wonderful Counsellor | His Name Shall Be — Part 1",
+    speaker: "Ps Weslyn",
+    date: "2026-11-29",
+    seriesOrder: 1,
+    scriptureReference: "ஏசாயா 7:1–14 · ஏசாயா 9:2–7 · யோவான் 14:16–18 · யாக்கோபு 1:5",
+    englishScriptureReference: "Isaiah 7:1–14 · Isaiah 9:2–7 · John 14:16–18 · James 1:5",
+    scriptureText: "நமக்கு ஒரு பாலகன் பிறந்தார், நமக்கு ஒரு குமாரன் கொடுக்கப்பட்டார்; கர்த்தத்துவம் அவர் தோளின்மேலிருக்கும்; அவர் நாமம் அதிசயமானவர், ஆலோசனைக்கர்த்தா, வல்லமையுள்ள தேவன், நித்திய பிதா, சமாதானப்பிரபு என்னப்படும்.",
+    englishScriptureText: "For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counsellor, Mighty God, Everlasting Father, Prince of Peace.",
+    series: "அவர் நாமம் (His Name Shall Be)",
+    englishSeries: "His Name Shall Be",
+    topic: "கிறிஸ்துமஸ் & வழிநடத்துதல் (Christmas & Guidance)",
+    englishTopic: "Christmas & Guidance",
+    description: "டிசம்பர் மாதம் முடிவுகளின் காலம்: வேலை, பணம், பிள்ளைகளின் படிப்பு, குடும்ப உறவுகள். நாம் எல்லாரிடமும் ஆலோசனை கேட்கிறோம், ஆனால் தேவனிடம் கடைசியில்தான் கேட்கிறோம்.\n\nஏசாயா 9:6-ல் தேவன் தம்முடைய குமாரனுக்குக் கொடுத்த முதல் நாமம் பெலே யோஏட்ஸ் — அதிசயமான ஆலோசனைக் கர்த்தா. \"நான் கேட்கமாட்டேன்\" என்று சொன்ன ஆகாஸ் ராஜாவின் கதையிலிருந்து, ஆலோசனை கொடுத்துவிட்டுப் போகாமல் நம்மோடு கூடவே நடக்கும் இயேசுவைப் பற்றி இந்தச் செய்தி பேசுகிறது.\n\nநீங்கள் தனியாகத் தீர்க்க வேண்டியதில்லை.",
+    englishDescription: "In Part 1 of our Christmas series His Name Shall Be, Ps Weslyn opens the first of the royal names in Isaiah 9:6: pele' yo'ets — Wonderful Counsellor. December is a season of decisions: work, finances, children's studies, and family relationships. King Ahaz refused God's counsel with the words \"I will not ask.\" Jesus is the Counsellor whose wisdom is beyond us, and who does not merely give advice and walk away — He stays beside us.\n\nYou don't have to figure this out alone.",
+    videoPlaceholder: "அதிசயமான ஆலோசனைக் கர்த்தா பிரசங்க வீடியோ (பகுதி 1)",
+    englishVideoPlaceholder: "Wonderful Counsellor Sermon Video (Part 1)",
+    youtubeId: "WKAaZmsh91g",
+    audioUrl: "#",
+    notesUrl: "#",
+    duration: "50:00",
+    thumbnail: "",
+  },
+  {
     id: "prayer-of-jabez-part-8",
     title: "வாழும் ஜெபம் | The Living Prayer — யாபேசின் ஜெபம் · பகுதி 8",
     englishTitle: "The Living Prayer | The Prayer of Jabez — Part 8",
@@ -423,6 +448,14 @@ export const sermonsData: Sermon[] = [
 ];
 
 export const sermonSeries = [
+  {
+    title: "அவர் நாமம் (His Name Shall Be)",
+    englishTitle: "His Name Shall Be",
+    description: "ஏசாயா 9:6 வசனத்தின் அடிப்படையில் கிறிஸ்துமஸ் காலத்தில் இயேசுவின் நாமங்களைத் தியானிக்கும் சிறப்புப் போதனைத் தொடர்.",
+    englishDescription: "A Christmas sermon series discovering who Jesus is through the royal names in Isaiah 9:6.",
+    count: 1,
+    image: "series-his-name"
+  },
   {
     title: "யாபேசின் ஜெபம் (Prayer of Jabez)",
     englishTitle: "Prayer of Jabez",
