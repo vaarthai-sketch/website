@@ -6,10 +6,10 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "en",
-  title: "VEC-NL 2026-11 Edition 16 - From the Pastor's Desk",
-  description: "Thirty-Three Years… One Week! A faithful heart guards the blessing! — “A good name is rather to be chosen than great riches, and loving favour rather than silver and gold.” — Proverbs 22:1",
+  title: "VEC-NL 2026-12 Edition 17 - From the Pastor's Desk",
+  description: "What Culture Are We Embracing This Christmas? — “The Word became flesh and made his dwelling among us.” — John 1:14 (NIV)",
   path: "/pastors-desk",
-  image: "/edition-16-king.jpg",
+  image: "/edition-17-wiri.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -32,14 +32,14 @@ export default function PastorsDeskPage() {
             <span className="h-px w-8 bg-accent/30"></span>
           </div>
           <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-            Thirty-Three Years&hellip; One Week!
+            What Culture Are We Embracing This Christmas?
           </h1>
           <p className="text-xl md:text-2xl text-accent font-serif italic mb-8 max-w-2xl mx-auto">
-            A faithful heart guards the blessing!
+            Let us celebrate Christmas by living out the culture of Christ!
           </p>
           <div className="flex items-center justify-center gap-4 text-sm font-medium text-stone-300">
-            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #016</span>
-            <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> November 2026</span>
+            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #017</span>
+            <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> December 2026</span>
           </div>
         </div>
       </section>
@@ -56,116 +56,142 @@ export default function PastorsDeskPage() {
                 
                 <div className="flex items-center gap-2 text-sm text-stone-600 font-bold mb-4 relative z-10">
                   <CalendarIcon className="w-4 h-4" />
-                  <span>From the Pastor&apos;s Desk · VEC-NL · Edition #016 · November 2026</span>
+                  <span>From the Pastor&apos;s Desk · VEC-NL · Edition #017 · December 2026</span>
                 </div>
                 
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-2 relative z-10 flex items-center gap-2">
-                  Thirty-Three Years&hellip; One Week!
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 relative z-10 flex items-center gap-2">
+                  What Culture Are We Embracing This Christmas?
                 </h2>
-                <p className="text-lg md:text-xl font-serif italic text-primary mb-6 relative z-10">
-                  A faithful heart guards the blessing!
-                </p>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
 
-                  <div className="my-6 rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
-                    <img 
-                      src="/edition-16-king.jpg" 
-                      alt="Thirty-Three Years… One Week! - A Faithful Heart Guards the Blessing" 
-                      width={1024}
-                      height={1024}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="w-full h-auto object-cover max-h-[500px]" 
-                    />
-                  </div>
-
-                  <p>
-                    Last Thursday, 12 November, a piece of news shook the business world. Jensen Huang, the founder and CEO of Nvidia, stepped down.
-                  </p>
-
-                  <p>
-                    Much of the artificial intelligence we now use runs on the chips his company makes. He started Nvidia as a small firm in 1993 and, over thirty-three years, built it into the most valuable company in the world. In Asia, fans crowded around him for autographs.
-                  </p>
-
-                  <p>
-                    But earlier this month he admitted to his staff that he had been unfaithful to his wife. Reports said the relationship was with someone suspected of working for a foreign intelligence service, and the company&apos;s board opened an investigation. Within a week, he walked away from the place he had spent thirty-three years building.
-                  </p>
-
-                  <p className="font-medium text-stone-800">
-                    In his letter to employees he confessed: &ldquo;My actions hurt her and our children. There is no excuse for what I did.&rdquo;
-                  </p>
-
-                  <p>
-                    I do not write this to mock or to judge anyone. A man&apos;s fall is, first of all, a deep wound to his family. But this story loudly reminds every one of us of truths the Bible has always told.
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">What is hidden will come to light.</strong> Moses told Israel, &ldquo;Be sure your sin will find you out&rdquo; (Numbers 32:23). Something kept secret was, within weeks, in every newspaper in the world. Where there are no cameras, the eyes of God are still there.
-                  </p>
-
-                  <p className="font-semibold text-primary">
-                    A good name is worth more than wealth.
-                  </p>
-
-                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
-                    &ldquo;A good name is rather to be chosen than great riches, and loving favour rather than silver and gold.&rdquo;
-                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— Proverbs 22:1</footer>
-                  </blockquote>
-
-                  <p>
-                    One of the richest men on earth had everything: money, fame and power. Yet no amount of money could buy back the trust he lost. Trust is built over many years; it can collapse in a single wrong decision.
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">A fall rarely happens in one day.</strong> Think of King David. He was at the height of his success. In the season when kings go out to battle, he stayed home in Jerusalem (2 Samuel 11:1). One look from the rooftop; then a decision; then another sin to cover the first. In the end the prophet Nathan stood before him and said, &ldquo;You are the man!&rdquo; (2 Samuel 12:7).
-                  </p>
-
-                  <p>
-                    Great falls usually begin with small compromises. A message sent because &ldquo;no one will know.&rdquo; A chat history deleted. A friendship we tell ourselves is &ldquo;perfectly harmless.&rdquo; So Paul warns, &ldquo;Let him that thinketh he standeth take heed lest he fall&rdquo; (1 Corinthians 10:12).
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">But the story does not have to end there!</strong> David&apos;s story did not end with Nathan&apos;s words. Without excuses he confessed, &ldquo;I have sinned against the LORD&rdquo; (2 Samuel 12:13). Out of that broken heart came Psalm 51.
-                  </p>
-
-                  <p>
-                    There is a great difference between being exposed and confessing. When the world drags our sin into the light, shame follows. When we bring it into God&apos;s light ourselves, forgiveness follows. &ldquo;He that covereth his sins shall not prosper: but whoso confesseth and forsaketh them shall have mercy&rdquo; (Proverbs 28:13).
-                  </p>
-
-                  <p>
-                    Apologising to people matters. But our deepest need is to be reconciled to God. Jesus Christ carried all our sin and shame on the cross. &ldquo;If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness&rdquo; (1 John 1:9).
-                  </p>
-
-                  <p>
-                    Dear Vaarthai family, none of us runs a global corporation. But each of us has a family, a name and a witness to guard. If your spouse picked up your phone, would you be at peace? At work, in our finances and in our friendships, are we the same person when no one is watching?
-                  </p>
-
-                  <p>
-                    If there is a struggle inside you that no one knows about, do not wait until it comes out. Bring it to the Lord today. Open up to a trusted, mature believer or to your pastor (James 5:16). Sin that is confessed loses its power.
-                  </p>
-
-                  <p className="font-medium text-stone-800">
-                    This week, let us pray for the family that is hurting. And let us pray for him too: that he finds not only people&apos;s forgiveness, but God&apos;s grace.
-                  </p>
-
-                  <div className="bg-stone-100 p-6 rounded-xl border-l-4 border-primary my-8 space-y-2">
-                    <p className="text-sm font-bold uppercase tracking-wider text-primary m-0">Reflection</p>
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      Is there anything I am hiding that, if it came out one day, would wound my family and my witness? What is the first step I need to take today to bring it into God&apos;s light?
+                  <div className="my-6">
+                    <div className="rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
+                      <img 
+                        src="/edition-17-wiri.jpg" 
+                        alt="Māori cultural performance - Wiri hand movement" 
+                        width={1024}
+                        height={768}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="w-full h-auto object-cover max-h-[500px]" 
+                      />
+                    </div>
+                    <p className="text-right text-xs text-stone-500 mt-2 italic">
+                      Photograph by Tudor Washington Collins, Auckland Museum, via Wikimedia Commons,{" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-primary transition-colors"
+                      >
+                        CC BY 4.0
+                      </a>.
                     </p>
                   </div>
 
-                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-2">
-                    <p className="text-sm font-bold uppercase tracking-wider text-accent-dark m-0">Prayer</p>
-                    <p className="text-base md:text-lg italic text-stone-800 m-0">
-                      Heavenly Father, you see us even when no one else does. Search our hearts and show us the sins we have hidden. Give us strength to confess them and to turn from them rather than cover them. Help us honour you above all else, and use every blessing you give for your glory. Comfort the family wounded in this week&apos;s news. Keep our marriages and our homes faithful. We pray in Jesus&apos; name. Amen.
+                  <p className="font-bold text-primary">
+                    Dear Vaarthai Family,
+                  </p>
+
+                  <p>
+                    Last week, my family and I visited Auckland, New Zealand, for a short break. One of the highlights of our trip was attending a Māori cultural performance. We learnt so much about their rich cultural heritage, traditions and the values they hold dear.
+                  </p>
+
+                  <p>
+                    One particular experience caught my attention.
+                  </p>
+
+                  <p>
+                    During the performance, we were taught a different way of expressing our appreciation. Instead of applauding by clapping our hands, we were encouraged to raise both hands and gently shake them at the wrists.
+                  </p>
+
+                  <p className="font-semibold text-primary">
+                    This traditional Māori hand movement is known as Wiri.
+                  </p>
+
+                  <p>
+                    We gladly followed their instructions!
+                  </p>
+
+                  <p>
+                    Although it was unfamiliar to us, we were willing to set aside our customary way of expressing appreciation and embrace theirs, even if it was only for a few moments.
+                  </p>
+
+                  <p>
+                    As I reflected on this experience, a question came to my mind.
+                  </p>
+
+                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
+                    <p className="text-lg md:text-xl font-bold text-primary m-0">
+                      If we are willing to embrace the culture of a country we visit for a few days, how willing are we to embrace the culture of the Kingdom to which we belong for eternity?
+                    </p>
+                  </div>
+
+                  <p className="font-semibold text-primary">
+                    Christmas is the extraordinary story of God stepping into our world.
+                  </p>
+
+                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
+                    &ldquo;The Word became flesh and made his dwelling among us.&rdquo;
+                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— John 1:14 (NIV)</footer>
+                  </blockquote>
+
+                  <p>
+                    Jesus entered our world, lived among us, spoke our language, shared our struggles and experienced our humanity.
+                  </p>
+
+                  <p className="font-medium text-stone-800">
+                    Through His life, He revealed to us the culture of His Kingdom.
+                  </p>
+
+                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-2.5 text-stone-800">
+                    <p className="m-0">Where the world celebrates pride, He demonstrated humility.</p>
+                    <p className="m-0">Where the world seeks revenge, He taught forgiveness.</p>
+                    <p className="m-0">Where the world encourages accumulation, He demonstrated generosity.</p>
+                    <p className="m-0">Where the world creates divisions, He brought reconciliation.</p>
+                    <p className="m-0">Where the world is filled with hostility, He offered peace.</p>
+                  </div>
+
+                  <p>
+                    This Christmas, we may decorate our homes, exchange gifts, sing carols and gather around beautifully prepared tables.
+                  </p>
+
+                  <p>
+                    But somewhere between the decorations and celebrations, let us pause and ask ourselves,
+                  </p>
+
+                  <p className="font-bold text-primary text-lg md:text-xl">
+                    Have we embraced the culture of the One whose birth we celebrate?
+                  </p>
+
+                  <p>
+                    Perhaps this Christmas is an opportunity to make that long-overdue phone call, mend a broken relationship, forgive someone who has hurt us, welcome someone who feels lonely or extend generosity to someone in need.
+                  </p>
+
+                  <p className="font-semibold text-stone-800">
+                    We changed the way we moved our hands to appreciate their performance. Are we willing to change the way we live to honour our Saviour?
+                  </p>
+
+                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-3">
+                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
+                      This Sunday, as we continue with Part Four of our Christmas series, <em>His Name Shall Be</em>, we will reflect on Jesus Christ, the Prince of Peace.
+                    </p>
+                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
+                      May His peace become the culture of our homes, our relationships and our church.
+                    </p>
+                    <p className="text-base md:text-lg font-bold text-primary m-0">
+                      Let us celebrate Christmas by living out the culture of Christ!
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-stone-200">
+                    <p className="mb-1">
+                      With love and prayers,
+                    </p>
                     <p className="font-bold text-primary mb-1">
-                      Ps. Weslyn | Vaarthai Evangelical Church
+                      Ps Weslyn<br />
+                      Vaarthai Evangelical Church
                     </p>
                     <p className="text-sm font-bold text-accent tracking-wider">
                       Listen | Live | Share
@@ -176,7 +202,7 @@ export default function PastorsDeskPage() {
                     <iframe 
                       width="100%" 
                       height="100%" 
-                      src="https://www.youtube.com/embed/gM7gt_cSxjw" 
+                      src="https://www.youtube.com/embed/o9uWKi4JAW4" 
                       title="YouTube video player" 
                       loading="lazy"
                       frameBorder="0" 
@@ -199,11 +225,20 @@ export default function PastorsDeskPage() {
                 Previous Editions
               </h3>
               <div className="space-y-3">
-                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mb-2 pl-2">November 2026</h4>
+                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mb-2 pl-2">December 2026</h4>
                   <Link href="/en/pastors-desk" className="group flex items-start gap-2 p-3 rounded-md bg-stone-50 border border-stone-200 hover:border-accent hover:bg-accent/5 transition-colors">
                     <ChevronRight className="w-4 h-4 text-accent mt-0.5 shrink-0 transition-colors" />
                     <div>
-                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 16</p>
+                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 17</p>
+                      <p className="text-xs text-stone-500">Dec 2026</p>
+                    </div>
+                  </Link>
+
+                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mt-6 mb-2 pl-2 border-t border-stone-100 pt-4">November 2026</h4>
+                  <Link href="/en/pastors-desk/archive/november/edition-16" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
+                    <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
+                    <div>
+                      <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 16</p>
                       <p className="text-xs text-stone-500">Nov 2026</p>
                     </div>
                   </Link>

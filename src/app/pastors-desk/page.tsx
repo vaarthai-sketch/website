@@ -6,10 +6,10 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "ta",
-  title: "VEC-NL 2026-11 Edition 16 - போதகர் மேசையிலிருந்து",
-  description: "முப்பத்து மூன்று ஆண்டுகள்… ஒரே வாரம்! ஆசீர்வாதத்தைக் காப்பது உண்மையுள்ள இருதயமே! — “திரளான ஐசுவரியத்தைப்பார்க்கிலும் நற்கீர்த்தியே தெரிந்துகொள்ளப்படத்தக்கது; பொன் வெள்ளியைப்பார்க்கிலும் தயையே நல்லது.” — நீதிமொழிகள் 22:1",
+  title: "VEC-NL 2026-12 Edition 17 - போதகர் மேசையிலிருந்து",
+  description: "இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன? — “அந்த வார்த்தை மாம்சமாகி, கிருபையினாலும் சத்தியத்தினாலும் நிறைந்தவராய், நமக்குள்ளே வாசம்பண்ணினார்.” — யோவான் 1:14",
   path: "/pastors-desk",
-  image: "/edition-16-king.jpg",
+  image: "/edition-17-wiri.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -32,14 +32,14 @@ export default function PastorsDeskPage() {
             <span className="h-px w-8 bg-accent/30"></span>
           </div>
           <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-            முப்பத்து மூன்று ஆண்டுகள்… ஒரே வாரம்!
+            இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன?
           </h1>
           <p className="text-xl md:text-2xl text-accent font-serif italic mb-8 max-w-2xl mx-auto">
-            ஆசீர்வாதத்தைக் காப்பது உண்மையுள்ள இருதயமே!
+            கிறிஸ்துமஸைக் கொண்டாடுவோம்! கிறிஸ்துவின் கலாச்சாரத்தை வாழ்ந்து காட்டுவோம்!
           </p>
           <div className="flex items-center justify-center gap-4 text-sm font-medium text-stone-300">
-            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #016</span>
-            <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> நவம்பர் 2026</span>
+            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #017</span>
+            <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> டிசம்பர் 2026</span>
           </div>
         </div>
       </section>
@@ -56,116 +56,148 @@ export default function PastorsDeskPage() {
                 
                 <div className="flex items-center gap-2 text-sm text-stone-600 font-bold mb-4 relative z-10">
                   <CalendarIcon className="w-4 h-4" />
-                  <span>VEC-NL 2026-11 · Edition 16</span>
+                  <span>VEC-NL 2026-12 · Edition 17</span>
                 </div>
                 
-                <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-2 relative z-10 flex items-center gap-2">
-                  முப்பத்து மூன்று ஆண்டுகள்… ஒரே வாரம்!
+                <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 relative z-10 flex items-center gap-2">
+                  இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன?
                 </h2>
-                <p className="text-lg md:text-xl font-serif italic text-primary mb-6 relative z-10">
-                  ஆசீர்வாதத்தைக் காப்பது உண்மையுள்ள இருதயமே!
-                </p>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
 
-                  <div className="my-6 rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
-                    <img 
-                      src="/edition-16-king.jpg" 
-                      alt="முப்பத்து மூன்று ஆண்டுகள்… ஒரே வாரம்! - A Faithful Heart Guards the Blessing" 
-                      width={1024}
-                      height={1024}
-                      fetchPriority="high"
-                      decoding="async"
-                      className="w-full h-auto object-cover max-h-[500px]" 
-                    />
-                  </div>
-
-                  <p>
-                    கடந்த வியாழக்கிழமை, நவம்பர் 12 அன்று, உலகையே அதிர வைத்த ஒரு செய்தி வெளியானது. என்விடியா (Nvidia) நிறுவனத்தின் நிறுவனரும் தலைமை நிர்வாக அதிகாரியுமான ஜென்சன் ஹுவாங் (Jensen Huang) பதவி விலகினார்.
-                  </p>
-
-                  <p>
-                    இன்று நாம் பயன்படுத்தும் செயற்கை நுண்ணறிவின் (AI) பின்னால் இயங்குவது, அவருடைய நிறுவனம் தயாரிக்கும் சில்லுகளே (chips). 1993-ல் ஒரு சிறிய நிறுவனமாகத் தொடங்கி, முப்பத்து மூன்று ஆண்டுகள் உழைத்து, அதை உலகின் மிக மதிப்புமிக்க நிறுவனமாக உயர்த்தினார். ஆசிய நாடுகளில் அவருடைய கையெழுத்தை வாங்க ரசிகர்கள் முண்டியடித்தார்கள்.
-                  </p>
-
-                  <p>
-                    ஆனால் இந்த மாதத் தொடக்கத்தில், தன் மனைவிக்கு உண்மையற்றவராக நடந்துகொண்டதை அவர் தன் ஊழியர்களிடம் ஒப்புக்கொண்டார். அந்த உறவு, வெளிநாட்டு உளவுத்துறைக்காகச் செயல்பட்டதாகச் சந்தேகிக்கப்படும் ஒருவருடன் இருந்ததாகச் செய்திகள் வெளியானதால், நிறுவனத்தின் இயக்குநர் குழு விசாரணையைத் தொடங்கியது. ஒரே வாரத்திற்குள், முப்பத்து மூன்று ஆண்டுகளாகக் கட்டியெழுப்பிய இடத்தை விட்டு அவர் விலகினார்.
-                  </p>
-
-                  <p className="font-medium text-stone-800">
-                    தன் ஊழியர்களுக்கு எழுதிய கடிதத்தில் அவர் இப்படி ஒப்புக்கொண்டார்: &ldquo;என் செயல்கள் என் மனைவியையும் பிள்ளைகளையும் காயப்படுத்தின; இதற்கு எந்தச் சாக்குப்போக்கும் இல்லை.&rdquo;
-                  </p>
-
-                  <p>
-                    நான் இதை யாரையும் கேலி செய்வதற்காகவோ நியாயந்தீர்ப்பதற்காகவோ எழுதவில்லை. ஒரு மனிதனின் வீழ்ச்சி, முதலாவது அவனுடைய குடும்பத்தின் ஆழமான காயம். ஆனால் இந்தச் செய்தி, வேதாகமம் சொல்லும் சில சத்தியங்களை நம் ஒவ்வொருவருக்கும் உரத்த குரலில் நினைவூட்டுகிறது.
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">மறைவானது வெளிப்படும்.</strong> மோசே இஸ்ரவேலரிடம், &ldquo;உங்கள் பாவம் உங்களைத் தொடர்ந்துபிடிக்கும் என்று நிச்சயமாய் அறியுங்கள்&rdquo; (எண்ணாகமம் 32:23) என்றார். இரகசியமாக இருந்த ஒன்று, சில வாரங்களுக்குள் உலகின் ஒவ்வொரு செய்தித்தாளிலும் வந்தது. கேமராக்கள் இல்லாத இடத்திலும் தேவனுடைய கண்கள் இருக்கின்றன.
-                  </p>
-
-                  <p className="font-semibold text-primary">
-                    நற்கீர்த்தி ஐசுவரியத்தைவிட மேலானது.
-                  </p>
-
-                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
-                    &ldquo;திரளான ஐசுவரியத்தைப்பார்க்கிலும் நற்கீர்த்தியே தெரிந்துகொள்ளப்படத்தக்கது; பொன் வெள்ளியைப்பார்க்கிலும் தயையே நல்லது.&rdquo;
-                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— நீதிமொழிகள் 22:1</footer>
-                  </blockquote>
-
-                  <p>
-                    உலகின் மிகப் பெரிய பணக்காரர்களில் ஒருவருக்கு எல்லாம் இருந்தது: பணம், புகழ், அதிகாரம். ஆனால் இழந்த நம்பிக்கையை எந்தப் பணத்தாலும் திரும்ப வாங்க முடியவில்லை. நம்பிக்கை பல ஆண்டுகளில் கட்டப்படுகிறது; ஒரு தவறான தீர்மானத்தில் இடிந்து விழுகிறது.
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">வீழ்ச்சி ஒரே நாளில் நடப்பதில்லை.</strong> தாவீது ராஜாவை நினைத்துப் பாருங்கள். வெற்றியின் உச்சியில் இருந்தார். ராஜாக்கள் யுத்தத்திற்குப் புறப்படும் காலம் வந்தபோது, அவர் எருசலேமிலேயே இருந்துவிட்டார் (2 சாமுவேல் 11:1). உப்பரிகையின்மேல் ஒரு பார்வை; பின் ஒரு தீர்மானம்; அதை மறைக்க இன்னொரு பாவம். கடைசியில் நாத்தான் தீர்க்கதரிசி அவருக்கு முன்பாக நின்று, &ldquo;நீயே அந்த மனுஷன்&rdquo; (2 சாமுவேல் 12:7) என்றார்.
-                  </p>
-
-                  <p>
-                    பெரிய வீழ்ச்சிகள் பெரும்பாலும் சிறிய சமரசங்களிலிருந்தே தொடங்குகின்றன. யாருக்கும் தெரியாது என்று நினைத்து அனுப்பும் ஒரு செய்தி. அழிக்கப்படும் ஒரு உரையாடல். &ldquo;இதில் தவறொன்றும் இல்லை&rdquo; என்று நம்மை நாமே சமாதானப்படுத்திக்கொள்ளும் ஒரு நட்பு. ஆகவே பவுல் எச்சரிக்கிறார்: &ldquo;தன்னை நிற்கிறவனென்று எண்ணுகிறவன் விழாதபடிக்கு எச்சரிக்கையாயிருக்கக்கடவன்&rdquo; (1 கொரிந்தியர் 10:12).
-                  </p>
-
-                  <p>
-                    <strong className="text-primary">ஆனால், கதை அங்கே முடிவதில்லை!</strong> தாவீதின் கதை நாத்தானின் வார்த்தையோடு முடியவில்லை. அவர் சாக்குப்போக்கு சொல்லாமல், &ldquo;நான் கர்த்தருக்கு விரோதமாய்ப் பாவஞ்செய்தேன்&rdquo; (2 சாமுவேல் 12:13) என்று ஒப்புக்கொண்டார். அந்த நொறுங்குண்ட இருதயத்திலிருந்துதான் சங்கீதம் 51 பிறந்தது.
-                  </p>
-
-                  <p>
-                    வெளிப்படுத்தப்படுவதற்கும் அறிக்கையிடுவதற்கும் பெரிய வித்தியாசம் உண்டு. உலகம் நம் பாவத்தை வெளிச்சத்திற்குக் கொண்டுவரும்போது வெட்கம் வருகிறது. நாமே அதைத் தேவனுடைய வெளிச்சத்திற்குக் கொண்டுவரும்போது மன்னிப்பு வருகிறது. &ldquo;தன் பாவங்களை மறைக்கிறவன் வாழ்வடையமாட்டான்; அவைகளை அறிக்கையிட்டு விட்டுவிடுகிறவனோ இரக்கம் பெறுவான்&rdquo; (நீதிமொழிகள் 28:13).
-                  </p>
-
-                  <p>
-                    மனிதர்களிடம் மன்னிப்புக் கேட்பது அவசியம். ஆனால் நம் ஆழமான தேவை, தேவனோடு ஒப்புரவாவதே. நம்முடைய எல்லாப் பாவத்தையும் வெட்கத்தையும் இயேசு கிறிஸ்து சிலுவையில் சுமந்தார். &ldquo;நம்முடைய பாவங்களை நாம் அறிக்கையிட்டால், பாவங்களை மன்னித்து எல்லா அநியாயத்தையும் நீக்கி நம்மைச் சுத்திகரிப்பதற்கு அவர் உண்மையும் நீதியுமுள்ளவராயிருக்கிறார்&rdquo; (1 யோவான் 1:9).
-                  </p>
-
-                  <p>
-                    அன்பான வார்த்தை குடும்பமே, நம்மில் யாரும் உலகப் பெரும் நிறுவனத்தை நடத்துவதில்லை. ஆனால் நம் ஒவ்வொருவருக்கும் காக்க வேண்டிய ஒரு குடும்பமும், ஒரு பெயரும், ஒரு சாட்சியும் இருக்கிறது. நம் கைபேசியை நம் வாழ்க்கைத்துணை எடுத்துப் பார்த்தால் நாம் நிம்மதியாக இருப்போமா? வேலையிடத்திலும், பணக் கணக்குகளிலும், உறவுகளிலும், யாரும் பார்க்காதபோதும் ஒரே மனிதராக வாழ்கிறோமா?
-                  </p>
-
-                  <p>
-                    யாருக்கும் தெரியாத ஒரு போராட்டம் உங்களுக்குள் இருந்தால், அது வெளியே தெரியவரும்வரை காத்திருக்காதீர்கள். இன்றே அதை ஆண்டவரிடம் கொண்டுவாருங்கள். நம்பிக்கைக்குரிய ஒரு முதிர்ந்த விசுவாசியிடமோ போதகரிடமோ மனம்திறந்து பேசுங்கள் (யாக்கோபு 5:16). அறிக்கையிடப்பட்ட பாவம் தன் வல்லமையை இழக்கிறது.
-                  </p>
-
-                  <p className="font-medium text-stone-800">
-                    இந்த வாரம், காயப்பட்டிருக்கும் அந்தக் குடும்பத்திற்காக ஜெபிப்போம். அவருக்காகவும் ஜெபிப்போம்: மனிதர்களின் மன்னிப்பை மட்டுமல்ல, தேவனுடைய கிருபையையும் அவர் கண்டடையட்டும்.
-                  </p>
-
-                  <div className="bg-stone-100 p-6 rounded-xl border-l-4 border-primary my-8 space-y-2">
-                    <p className="text-sm font-bold uppercase tracking-wider text-primary m-0">சிந்தனை</p>
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      நான் யாருக்கும் தெரியாமல் மறைத்துவைத்திருக்கும் ஏதேனும் ஒன்று, ஒருநாள் வெளிப்பட்டால் என் குடும்பத்தையும் சாட்சியையும் காயப்படுத்துமா? அதை இன்றே தேவனுடைய வெளிச்சத்திற்குக் கொண்டுவர நான் எடுக்க வேண்டிய முதல் அடி என்ன?
+                  <div className="my-6">
+                    <div className="rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
+                      <img 
+                        src="/edition-17-wiri.jpg" 
+                        alt="Māori cultural performance - Wiri hand movement" 
+                        width={1024}
+                        height={768}
+                        fetchPriority="high"
+                        decoding="async"
+                        className="w-full h-auto object-cover max-h-[500px]" 
+                      />
+                    </div>
+                    <p className="text-right text-xs text-stone-500 mt-2 italic">
+                      Photograph by Tudor Washington Collins, Auckland Museum, via Wikimedia Commons,{" "}
+                      <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-primary transition-colors"
+                      >
+                        CC BY 4.0
+                      </a>.
                     </p>
                   </div>
 
-                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-2">
-                    <p className="text-sm font-bold uppercase tracking-wider text-accent-dark m-0">ஜெபம்</p>
-                    <p className="text-base md:text-lg italic text-stone-800 m-0">
-                      பரலோகப் பிதாவே, யாரும் பார்க்காதபோதும் நீர் எங்களைப் பார்க்கிறீர். எங்கள் இருதயங்களை ஆராய்ந்து, நாங்கள் மறைத்துவைத்திருக்கும் பாவங்களை எங்களுக்குக் காட்டும். அவைகளை மறைக்காமல் அறிக்கையிட்டு விட்டுவிடப் பெலன் தாரும். நீர் தரும் ஒவ்வொரு ஆசீர்வாதத்தையும் உமது மகிமைக்காகப் பயன்படுத்தி, எல்லாவற்றிற்கும் மேலாக உம்மைக் கனப்படுத்தி வாழ எங்களுக்கு உதவும். இந்த வாரம் செய்திகளில் காயப்பட்ட குடும்பத்திற்கு உமது ஆறுதலைத் தாரும். எங்கள் திருமணங்களையும் குடும்பங்களையும் உண்மையுள்ளவைகளாகக் காத்துக்கொள்ளும். இயேசுவின் நாமத்தில் ஜெபிக்கிறோம். ஆமென்.
+                  <p className="font-bold text-primary">
+                    அன்பான வார்த்தை குடும்பத்தினருக்கு,
+                  </p>
+
+                  <p>
+                    கடந்த வாரம் நானும் எனது குடும்பத்தினரும் ஒரு சிறிய விடுமுறைக்காக நியூசிலாந்திலுள்ள ஆக்லாந்து நகரத்திற்குச் சென்றிருந்தோம்.
+                  </p>
+
+                  <p>
+                    எங்கள் பயணத்தின் சிறப்பம்சங்களில் ஒன்று, நியூசிலாந்தின் பூர்வகுடி மக்களான மாவோரி (Māori) இனத்தவரின் பாரம்பரியக் கலைநிகழ்ச்சியைக் கண்டுகளித்தது. அவர்களுடைய செழுமையான கலாச்சாரம், பாரம்பரியம் மற்றும் அவர்கள் போற்றிப் பாதுகாக்கும் விழுமியங்களைக் குறித்து அநேக காரியங்களைக் கற்றுக்கொண்டோம்.
+                  </p>
+
+                  <p>
+                    அதில் ஒரு காரியம் என்னுடைய கவனத்தை வெகுவாக ஈர்த்தது.
+                  </p>
+
+                  <p>
+                    அவர்களுடைய கலைநிகழ்ச்சியைப் பாராட்டுவதற்கு வித்தியாசமான ஒரு முறையை எங்களுக்குக் கற்றுக்கொடுத்தார்கள். வழக்கமாக நாம் செய்வதுபோலக் கைதட்டுவதற்குப் பதிலாக, இரண்டு கைகளையும் உயர்த்தி, மணிக்கட்டுகளை மெதுவாக அசைக்கும்படி கேட்டுக்கொண்டார்கள்.
+                  </p>
+
+                  <p className="font-semibold text-primary">
+                    இந்தப் பாரம்பரியக் கை அசைவுக்கு ‘Wiri’ என்று பெயர்.
+                  </p>
+
+                  <p>
+                    நாங்களும் அதை மகிழ்ச்சியுடன் செய்தோம்!
+                  </p>
+
+                  <p>
+                    அது எங்களுக்குப் பழக்கமில்லாத ஒன்றாக இருந்தபோதிலும், ஒரு சில நிமிடங்களுக்காவது எங்களுடைய வழக்கத்தை விட்டுவிட்டு, அவர்களுடைய கலாச்சாரத்தை ஏற்றுக்கொள்ளத் தயாராக இருந்தோம்.
+                  </p>
+
+                  <p>
+                    இதைக் குறித்து நான் சிந்தித்துக்கொண்டிருந்தபோது, என்னுடைய உள்ளத்தில் ஒரு கேள்வி எழுந்தது.
+                  </p>
+
+                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
+                    <p className="text-lg md:text-xl font-bold text-primary m-0">
+                      ஒரு சில நாட்கள் மட்டுமே தங்குவதற்காகச் சென்ற ஒரு தேசத்தின் கலாச்சாரத்தை ஏற்றுக்கொள்ள நாம் தயாராக இருக்கிறோமே, நித்திய நித்தியமாக நாம் வாழப்போகும் தேவனுடைய ராஜ்யத்தின் கலாச்சாரத்தை ஏற்றுக்கொள்ள எந்த அளவிற்குத் தயாராக இருக்கிறோம்?
+                    </p>
+                  </div>
+
+                  <p className="font-semibold text-primary">
+                    தேவன் நம்முடைய உலகத்திற்குள் பிரவேசித்த அற்புதமான நிகழ்வே கிறிஸ்துமஸ்!
+                  </p>
+
+                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
+                    &ldquo;அந்த வார்த்தை மாம்சமாகி, கிருபையினாலும் சத்தியத்தினாலும் நிறைந்தவராய், நமக்குள்ளே வாசம்பண்ணினார்.&rdquo;
+                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— யோவான் 1:14</footer>
+                  </blockquote>
+
+                  <p>
+                    இயேசு நம்முடைய உலகத்திற்கு வந்தார். நம்மோடு வாழ்ந்தார். நம்முடைய மொழியில் பேசினார். நம்முடைய பாடுகளில் பங்குகொண்டார். மனித வாழ்க்கையின் அனுபவங்களைக் கடந்து சென்றார்.
+                  </p>
+
+                  <p className="font-medium text-stone-800">
+                    தம்முடைய வாழ்க்கையின் மூலமாகப் பரலோக ராஜ்யத்தின் கலாச்சாரத்தை நமக்கு வெளிப்படுத்தினார்.
+                  </p>
+
+                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-2.5 text-stone-800">
+                    <p className="m-0">உலகம் பெருமையைக் கொண்டாடியபோது, அவர் தாழ்மையை வெளிப்படுத்தினார்.</p>
+                    <p className="m-0">உலகம் பழிவாங்க விரும்பியபோது, அவர் மன்னிக்கக் கற்றுக்கொடுத்தார்.</p>
+                    <p className="m-0">உலகம் சேர்த்து வைப்பதை ஊக்குவித்தபோது, அவர் தாராளமாகக் கொடுப்பதை வாழ்ந்து காட்டினார்.</p>
+                    <p className="m-0">உலகம் பிரிவினைகளை உருவாக்கியபோது, அவர் ஒப்புரவாக்குதலைக் கொண்டுவந்தார்.</p>
+                    <p className="m-0">உலகம் பகைமையால் நிறைந்திருந்தபோது, அவர் சமாதானத்தை அருளினார்.</p>
+                  </div>
+
+                  <p>
+                    இந்தக் கிறிஸ்துமஸ் நாட்களில் நம்முடைய இல்லங்களை அலங்கரிக்கலாம். பரிசுகளைப் பரிமாறிக்கொள்ளலாம். கிறிஸ்துமஸ் பாடல்களைப் பாடலாம். குடும்பமாகவும் நண்பர்களாகவும் கூடிவந்து விருந்துண்டு மகிழலாம்.
+                  </p>
+
+                  <p>
+                    இந்தக் கொண்டாட்டங்களுக்கு மத்தியில் சற்று நிதானித்து, நம்மை நாமே ஒரு கேள்வி கேட்டுக்கொள்வோம்.
+                  </p>
+
+                  <p className="font-bold text-primary text-lg md:text-xl">
+                    யாருடைய பிறப்பை நாம் கொண்டாடுகிறோமோ, அவருடைய கலாச்சாரத்தை நாம் ஏற்றுக்கொண்டிருக்கிறோமா?
+                  </p>
+
+                  <p>
+                    ஒருவேளை, நீண்ட நாட்களாகப் பேசாமல் இருக்கும் ஒருவரைத் தொலைபேசியில் அழைக்கவும், விரிசலடைந்த உறவைச் சீர்செய்யவும், நம்மைக் காயப்படுத்திய ஒருவரை மன்னிக்கவும், தனிமையில் வாடும் ஒருவரை நம்முடைய இல்லத்திற்கு அழைக்கவும், தேவையிலிருக்கும் ஒருவருக்குத் தாராளமாக உதவவும் இந்தக் கிறிஸ்துமஸ் ஒரு நல்ல தருணமாக அமையலாம்.
+                  </p>
+
+                  <p className="font-semibold text-stone-800">
+                    அவர்களுடைய கலைநிகழ்ச்சியைப் பாராட்டுவதற்காக நம் கைகளின் அசைவுகளை மாற்றிக்கொண்டோம்.<br />
+                    நம் இரட்சகரைக் கனப்படுத்துவதற்காக நம் வாழ்க்கை முறையை மாற்றிக்கொள்ளத் தயாராக இருக்கிறோமா?
+                  </p>
+
+                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-3">
+                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
+                      இந்த ஞாயிற்றுக்கிழமை, &ldquo;அவர் நாமம்…&rdquo; (His Name Shall Be) என்ற நம்முடைய கிறிஸ்துமஸ் செய்தித் தொடரின் நான்காவது பகுதியில், இயேசு கிறிஸ்துவை &ldquo;சமாதானப்பிரபு&rdquo; என்று தியானிக்க இருக்கிறோம்.
+                    </p>
+                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
+                      அவருடைய சமாதானமே நம்முடைய இல்லங்களின், உறவுகளின், திருச்சபையின் கலாச்சாரமாக மாறட்டும்!
+                    </p>
+                    <p className="text-base md:text-lg font-bold text-primary m-0">
+                      கிறிஸ்துமஸைக் கொண்டாடுவோம்!<br />
+                      கிறிஸ்துவின் கலாச்சாரத்தை வாழ்ந்து காட்டுவோம்!
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-stone-200">
+                    <p className="mb-1">
+                      அன்புடனும் ஜெபங்களுடனும்,
+                    </p>
                     <p className="font-bold text-primary mb-1">
-                      Ps. Weslyn | வார்த்தை சுவிசேஷ சபை
+                      போதகர் வெஸ்லின்<br />
+                      வார்த்தை சுவிசேஷத் திருச்சபை
                     </p>
                     <p className="text-sm font-bold text-accent tracking-wider">
                       கேட்போம் | வாழ்வோம் | பகிர்வோம்
@@ -176,7 +208,7 @@ export default function PastorsDeskPage() {
                     <iframe 
                       width="100%" 
                       height="100%" 
-                      src="https://www.youtube.com/embed/l745NLIneFM" 
+                      src="https://www.youtube.com/embed/o9uWKi4JAW4" 
                       title="YouTube video player" 
                       loading="lazy"
                       frameBorder="0" 
@@ -199,11 +231,20 @@ export default function PastorsDeskPage() {
                 முந்தைய வெளியீடுகள்
               </h3>
               <div className="space-y-3">
-                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mb-2 pl-2">November 2026</h4>
+                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mb-2 pl-2">December 2026</h4>
                   <Link href="/pastors-desk" className="group flex items-start gap-2 p-3 rounded-md bg-stone-50 border border-stone-200 hover:border-accent hover:bg-accent/5 transition-colors">
                     <ChevronRight className="w-4 h-4 text-accent mt-0.5 shrink-0 transition-colors" />
                     <div>
-                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 16</p>
+                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 17</p>
+                      <p className="text-xs text-stone-500">Dec 2026</p>
+                    </div>
+                  </Link>
+
+                  <h4 className="font-bold text-xs text-stone-400 uppercase tracking-wider mt-6 mb-2 pl-2 border-t border-stone-100 pt-4">November 2026</h4>
+                  <Link href="/pastors-desk/archive/november/edition-16" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
+                    <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
+                    <div>
+                      <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 16</p>
                       <p className="text-xs text-stone-500">Nov 2026</p>
                     </div>
                   </Link>
