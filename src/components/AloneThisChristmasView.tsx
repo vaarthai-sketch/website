@@ -761,12 +761,12 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
         <div className="bg-white border border-border rounded-2xl shadow-md overflow-hidden p-6 sm:p-10 md:p-12">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
             <div className="md:col-span-4 flex flex-col items-center">
-              <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-4 border-stone-100 shadow-lg bg-stone-100">
+              <div className="w-56 h-56 sm:w-64 sm:h-64 rounded-2xl overflow-hidden border-4 border-stone-100 shadow-lg bg-stone-100">
                 <img
-                  src="/pastor-about.jpg"
+                  src="/pastor-christmas-invite.jpg"
                   alt="Ps Jeyakaran Weslyn - Senior Pastor, Vaarthai Evangelical Church"
-                  width={400}
-                  height={400}
+                  width={600}
+                  height={600}
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover object-top"
