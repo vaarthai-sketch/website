@@ -862,7 +862,7 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
                         போதகர் ஜெயகரன் வெஸ்லின்
                       </p>
                       <p className="text-stone-600">
-                        தலைமைப் போதகர் · வார்த்தை நற்செய்தித் திருச்சபை (Vaarthai
+                        தலைமைப் போதகர் · வார்த்தை சுவிசேஷ திருச்சபை (Vaarthai
                         Evangelical Church)
                       </p>
                     </div>
