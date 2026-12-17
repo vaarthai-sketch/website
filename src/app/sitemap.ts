@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/plan-your-visit', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/sermons', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/events', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/alone-this-christmas', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/ministries', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/pastors-desk', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/contact', changeFrequency: 'yearly', priority: 0.8 },
