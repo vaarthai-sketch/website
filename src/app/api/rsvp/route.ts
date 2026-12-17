@@ -19,6 +19,7 @@ export async function POST(request: Request) {
       children,
       totalHeadcount,
       reminderOptIn,
+      meetAtEntrance,
     } = body;
 
     if (!name || !email) {
@@ -50,6 +51,7 @@ export async function POST(request: Request) {
             children: Number(children),
             totalHeadcount: Number(totalHeadcount),
             reminderOptIn: Boolean(reminderOptIn),
+            meetAtEntrance: Boolean(meetAtEntrance),
             submittedAt: brisbaneTime,
           }),
         });
@@ -59,8 +61,9 @@ export async function POST(request: Request) {
     }
 
     // 2. Also send via FormSubmit as backup to info@vaarthai.org.au & pastor@vaarthai.org.au
+    const entranceTag = meetAtEntrance ? " [Meet at Entrance]" : "";
     const payload = {
-      _subject: `Event RSVP [${rsvpCode}]: ${totalHeadcount} guests (${adults} Adults, ${children} Children) - ${name}`,
+      _subject: `Event RSVP [${rsvpCode}]${entranceTag}: ${totalHeadcount} guests (${adults} Adults, ${children} Children) - ${name}`,
       _template: "table",
       _replyto: email,
       _cc: "info@vaarthai.org.au",
@@ -71,8 +74,11 @@ export async function POST(request: Request) {
       Phone: phone || "Not provided",
       Adults: String(adults),
       Children: String(children),
-      Total_Headcount: String(totalHeadcount),
+      Total_Number_of_Guests: String(totalHeadcount),
       Day_Before_Reminder: reminderOptIn ? "Yes" : "No",
+      Meet_At_Entrance: meetAtEntrance
+        ? "Yes — Coming alone and would appreciate someone meeting them at the entrance"
+        : "No",
       Submitted_At_Brisbane: brisbaneTime,
     };
 

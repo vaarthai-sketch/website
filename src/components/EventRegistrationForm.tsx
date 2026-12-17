@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Users, QrCode, Bell } from "lucide-react";
+import { CheckCircle2, Users, QrCode, Bell, HeartHandshake } from "lucide-react";
 import { Input } from "./Input";
 import { Button } from "./Button";
 
@@ -9,12 +9,14 @@ interface EventRegistrationFormProps {
   eventTitle: string;
   eventId?: string;
   isEn?: boolean;
+  showMeetAtEntrance?: boolean;
 }
 
 export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
   eventTitle,
   eventId = "event",
   isEn = true,
+  showMeetAtEntrance = false,
 }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -23,6 +25,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
     adults: "1",
     children: "0",
     reminderOptIn: true,
+    meetAtEntrance: false,
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -65,8 +68,9 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
     const generatedCode = `${prefix}-${randomPart}-${totalHeadcount}P`;
 
     try {
+      const entranceTag = formData.meetAtEntrance ? " [Meet at Entrance]" : "";
       const formSubmitPayload = {
-        _subject: `Event RSVP [${generatedCode}]: ${totalHeadcount} guests (${adultsCount} Adults, ${childrenCount} Children) - ${formData.name.trim()}`,
+        _subject: `Event RSVP [${generatedCode}]${entranceTag}: ${totalHeadcount} guests (${adultsCount} Adults, ${childrenCount} Children) - ${formData.name.trim()}`,
         _template: "table",
         _replyto: formData.email.trim(),
         _cc: "info@vaarthai.org.au",
@@ -77,8 +81,11 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
         Phone: formData.phone.trim() || "Not provided",
         Adults: String(adultsCount),
         Children: String(childrenCount),
-        Total_Headcount: String(totalHeadcount),
+        Total_Number_of_Guests: String(totalHeadcount),
         Day_Before_Reminder: formData.reminderOptIn ? "Yes" : "No",
+        Meet_At_Entrance: formData.meetAtEntrance
+          ? "Yes — Coming alone and would appreciate someone meeting them at the entrance"
+          : "No",
       };
 
       // 1. Send directly to pastor@vaarthai.org.au and info@vaarthai.org.au via FormSubmit
@@ -118,6 +125,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
           children: childrenCount,
           totalHeadcount,
           reminderOptIn: formData.reminderOptIn,
+          meetAtEntrance: formData.meetAtEntrance,
         }),
       }).catch((err) => console.warn("RSVP API warn:", err));
 
@@ -152,9 +160,9 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
           <p className="text-xs text-stone-600 leading-relaxed">
             {isEn ? (
               <>
-                Thank you, <strong>{formData.name}</strong>! We have reserved seating and catering for{" "}
+                Thank you, <strong>{formData.name}</strong>! We have registered your RSVP for{" "}
                 <strong>
-                  {totalHeadcount} {totalHeadcount === 1 ? "person" : "people"}
+                  {totalHeadcount} {totalHeadcount === 1 ? "guest" : "guests"}
                 </strong>{" "}
                 ({adultsCount} {adultsCount === 1 ? "Adult" : "Adults"},{" "}
                 {childrenCount} {childrenCount === 1 ? "Child" : "Children"}).
@@ -163,10 +171,17 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
               <>
                 நன்றி, <strong>{formData.name}</strong>! மொத்தம்{" "}
                 <strong>{totalHeadcount} நபர்களுக்கு</strong> ({adultsCount} பெரியவர்கள்,{" "}
-                {childrenCount} குழந்தைகள்) இருக்கை மற்றும் உணவு ஏற்பாட்டிற்காக உங்கள் பதிவு சேர்க்கப்பட்டது.
+                {childrenCount} குழந்தைகள்) உங்கள் வருகைப் பதிவு சேர்க்கப்பட்டது.
               </>
             )}
           </p>
+          {formData.meetAtEntrance && (
+            <p className="text-xs font-semibold text-primary bg-white/80 border border-accent/30 rounded-lg px-3 py-2 mt-2">
+              {isEn
+                ? "We've noted that you're coming on your own — one of our welcoming team members will gladly meet you at the entrance!"
+                : "நீங்கள் தனியாக வருகிறீர்கள் என்பதைக் குறித்துக்கொண்டோம் — எங்கள் வரவேற்புக் குழுவைச் சேர்ந்த ஒருவர் வாசலில் உங்களை அன்புடன் சந்தித்து வரவேற்பார்!"}
+            </p>
+          )}
         </div>
 
         {/* QR Check-in Pass Box */}
@@ -285,11 +300,11 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
         </div>
       </div>
 
-      {/* Live Headcount Summary for Food & Seating */}
+      {/* Live Guest Count Summary */}
       <div className="bg-neutral-light/80 border border-border rounded-lg px-3.5 py-2.5 flex items-center justify-between text-xs text-stone-700">
         <span className="inline-flex items-center gap-1.5 font-semibold">
           <Users className="w-4 h-4 text-accent shrink-0" />
-          {isEn ? "Total Headcount (Seating & Dinner):" : "மொத்த எண்ணிக்கை (இருக்கை & விருந்து):"}
+          {isEn ? "Total Number of Guests:" : "கலந்துகொள்பவர்களின் மொத்த எண்ணிக்கை:"}
         </span>
         <span className="font-bold text-primary">
           {totalHeadcount} ({adultsCount} {isEn ? "A" : "பெ"} + {childrenCount} {isEn ? "C" : "கு"})
@@ -312,6 +327,25 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
             : "நிகழ்விற்கு முந்தைய நாள் எனக்கு நினைவூட்டல் செய்தி அனுப்பவும்"}
         </span>
       </label>
+
+      {/* Optional Entrance Welcome Checkbox for Solo Guests */}
+      {showMeetAtEntrance && (
+        <label className="flex items-start gap-2.5 text-xs text-stone-700 bg-amber-50/70 border border-amber-200/80 rounded-lg p-3 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            name="meetAtEntrance"
+            checked={formData.meetAtEntrance}
+            onChange={handleInputChange}
+            className="mt-0.5 rounded border-stone-300 text-primary focus:ring-accent shrink-0"
+          />
+          <span className="leading-relaxed">
+            <HeartHandshake className="w-3.5 h-3.5 text-accent-dark shrink-0 inline mr-1.5 -mt-0.5" />
+            {isEn
+              ? "I'm coming on my own and would appreciate someone meeting me at the entrance."
+              : "நான் தனியாக வருகிறேன். வாசலில் யாராவது என்னைச் சந்தித்து வரவேற்றால் மகிழ்ச்சியடைவேன்."}
+          </span>
+        </label>
+      )}
 
       {status === "error" && (
         <p className="text-sm text-error font-semibold" role="alert">

@@ -626,6 +626,7 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
               }
               eventId="christmas-service-2026"
               isEn={isEn}
+              showMeetAtEntrance={true}
             />
 
             <div className="pt-3 border-t border-border text-xs text-stone-500 flex items-center justify-between flex-wrap gap-2">

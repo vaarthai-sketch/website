@@ -306,6 +306,7 @@ export default async function EnglishEventDetailPage({ params }: PageProps) {
                 eventTitle={displayTitle}
                 eventId={event.id}
                 isEn={true}
+                showMeetAtEntrance={event.id === "christmas-service-2026"}
               />
             </div>
           </div>
