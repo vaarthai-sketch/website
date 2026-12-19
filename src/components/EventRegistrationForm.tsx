@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useState } from "react";
-import { CheckCircle2, Users, QrCode, Bell, HeartHandshake } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { CheckCircle2, Users, QrCode, Bell, HeartHandshake, RefreshCw } from "lucide-react";
 import { Input } from "./Input";
 import { Button } from "./Button";
+import {
+  generateSubmissionId,
+  getRsvpConversionEvent,
+  trackPrimaryConversion,
+} from "@/lib/analytics";
 
 interface EventRegistrationFormProps {
   eventTitle: string;
@@ -29,7 +34,11 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [canRetry, setCanRetry] = useState(false);
   const [rsvpCode, setRsvpCode] = useState("");
+  const submissionIdRef = useRef<string | null>(null);
+  const codeRandomRef = useRef<string | null>(null);
+  const isSubmittingRef = useRef(false);
 
   const adultsCount = Math.max(1, parseInt(formData.adults, 10) || 1);
   const childrenCount = Math.max(0, parseInt(formData.children, 10) || 0);
@@ -43,78 +52,55 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
     } else {
       setFormData((prev) => ({ ...prev, [name]: value }));
     }
-    if (status === "error") setStatus("idle");
+    if (status === "error") {
+      setStatus("idle");
+      setCanRetry(false);
+    }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitRegistration = async () => {
+    if (isSubmittingRef.current) return;
+
     if (!formData.name.trim()) {
       setStatus("error");
+      setCanRetry(false);
       setErrorMessage(isEn ? "Please enter your full name." : "தயவுசெய்து உங்கள் பெயரை உள்ளிடவும்.");
       return;
     }
     if (!formData.email.trim() || !/^\S+@\S+\.\S+$/.test(formData.email)) {
       setStatus("error");
+      setCanRetry(false);
       setErrorMessage(isEn ? "Please enter a valid email address." : "சரியான மின்னஞ்சல் முகவரியை உள்ளிடவும்.");
       return;
     }
 
+    isSubmittingRef.current = true;
     setStatus("loading");
     setErrorMessage("");
+    setCanRetry(false);
 
-    // Generate a deterministic-style RSVP code for door QR check-in
+    // Keep the same submissionId and random code across retries to prevent duplicate records
+    if (!submissionIdRef.current) {
+      submissionIdRef.current = generateSubmissionId(eventId);
+    }
+    if (!codeRandomRef.current) {
+      codeRandomRef.current = Math.random().toString(36).substring(2, 6).toUpperCase();
+    }
+
     const prefix = eventId === "carolights-26" ? "CL26" : "VEC";
-    const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
-    const generatedCode = `${prefix}-${randomPart}-${totalHeadcount}P`;
+    const generatedCode = `${prefix}-${codeRandomRef.current}-${totalHeadcount}P`;
+    const submissionId = submissionIdRef.current;
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const entranceTag = formData.meetAtEntrance ? " [Meet at Entrance]" : "";
-      const formSubmitPayload = {
-        _subject: `Event RSVP [${generatedCode}]${entranceTag}: ${totalHeadcount} guests (${adultsCount} Adults, ${childrenCount} Children) - ${formData.name.trim()}`,
-        _template: "table",
-        _replyto: formData.email.trim(),
-        _cc: "info@vaarthai.org.au",
-        RSVP_CheckIn_Code: generatedCode,
-        Event: eventTitle,
-        Name: formData.name.trim(),
-        email: formData.email.trim(),
-        Phone: formData.phone.trim() || "Not provided",
-        Adults: String(adultsCount),
-        Children: String(childrenCount),
-        Total_Number_of_Guests: String(totalHeadcount),
-        Day_Before_Reminder: formData.reminderOptIn ? "Yes" : "No",
-        Meet_At_Entrance: formData.meetAtEntrance
-          ? "Yes — Coming alone and would appreciate someone meeting them at the entrance"
-          : "No",
-      };
-
-      // 1. Send directly to pastor@vaarthai.org.au and info@vaarthai.org.au via FormSubmit
-      const pastorPromise = fetch("https://formsubmit.co/ajax/pastor@vaarthai.org.au", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(formSubmitPayload),
-      }).catch((err) => console.warn("Formsubmit pastor warn:", err));
-
-      const infoPromise = fetch("https://formsubmit.co/ajax/info@vaarthai.org.au", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          ...formSubmitPayload,
-          _cc: "pastor@vaarthai.org.au",
-        }),
-      }).catch((err) => console.warn("Formsubmit info warn:", err));
-
-      // 2. Also send to /api/rsvp (forwards to Google Sheets / Apps Script autoresponder + server backup)
-      const rsvpApiPromise = fetch("/api/rsvp", {
+      const response = await fetch("/api/rsvp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
         body: JSON.stringify({
+          submissionId,
           rsvpCode: generatedCode,
           eventId,
           eventTitle,
@@ -127,21 +113,74 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
           reminderOptIn: formData.reminderOptIn,
           meetAtEntrance: formData.meetAtEntrance,
         }),
-      }).catch((err) => console.warn("RSVP API warn:", err));
+      });
 
-      await Promise.allSettled([pastorPromise, infoPromise, rsvpApiPromise]);
+      let data: {
+        success?: boolean;
+        saved?: boolean;
+        rsvpCode?: string;
+        error?: string;
+      } | null = null;
 
-      setRsvpCode(generatedCode);
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
+
+      if (!response.ok || !data || data.success !== true || data.saved !== true) {
+        setStatus("error");
+        setCanRetry(true);
+        setErrorMessage(
+          isEn
+            ? "We could not confirm your RSVP right now. Your details are still filled in below — please try again."
+            : "உங்கள் வருகைப் பதிவை இப்போது உறுதிப்படுத்த முடியவில்லை. நீங்கள் உள்ளிட்ட விவரங்கள் பாதுகாப்பாக உள்ளன — தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
+        );
+        return;
+      }
+
+      const confirmedCode = data.rsvpCode || generatedCode;
+      setRsvpCode(confirmedCode);
       setStatus("success");
-    } catch (error) {
-      console.error("Error submitting event registration:", error);
+
+      // Fire GA4 primary conversion ONLY after authoritative backend persistence succeeds
+      const conversionEvent = getRsvpConversionEvent(eventId);
+      if (conversionEvent) {
+        trackPrimaryConversion(
+          conversionEvent,
+          {
+            event_id: eventId,
+            language: isEn ? "en" : "ta",
+            adults_count: adultsCount,
+            children_count: childrenCount,
+            guest_count: totalHeadcount,
+            meet_at_entrance: formData.meetAtEntrance,
+          },
+          submissionId
+        );
+      }
+    } catch (error: unknown) {
+      const isTimeout = error instanceof Error && error.name === "AbortError";
       setStatus("error");
+      setCanRetry(true);
       setErrorMessage(
-        isEn
-          ? "Something went wrong while sending your RSVP. Please try again or email info@vaarthai.org.au."
-          : "பதிவு செய்வதில் பிழை ஏற்பட்டது. மீண்டும் முயற்சிக்கவும் அல்லது info@vaarthai.org.au என்ற முகவரிக்கு மின்னஞ்சல் அனுப்பவும்."
+        isTimeout
+          ? isEn
+            ? "The request took too long to respond. Your details are preserved — please tap Try Again."
+            : "பதிவு செய்வதற்கு வழக்கத்தை விட அதிக நேரம் எடுத்துக்கொண்டது. உங்கள் விவரங்கள் பாதுகாப்பாக உள்ளன — மீண்டும் முயற்சிக்கவும்."
+          : isEn
+            ? "Network error while saving your RSVP. Your details are preserved — please try again or email info@vaarthai.org.au."
+            : "இணைய இணைப்புப் பிழை ஏற்பட்டது. உங்கள் விவரங்கள் பாதுகாப்பாக உள்ளன — மீண்டும் முயற்சிக்கவும் அல்லது info@vaarthai.org.au என்ற முகவரிக்கு மின்னஞ்சல் அனுப்பவும்."
       );
+    } finally {
+      window.clearTimeout(timeoutId);
+      isSubmittingRef.current = false;
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitRegistration();
   };
 
   if (status === "success") {
@@ -348,9 +387,22 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
       )}
 
       {status === "error" && (
-        <p className="text-sm text-error font-semibold" role="alert">
-          {errorMessage}
-        </p>
+        <div
+          className="rounded-lg border border-red-200 bg-red-50/90 p-3.5 text-sm text-error space-y-2.5"
+          role="alert"
+        >
+          <p className="font-semibold leading-snug">{errorMessage}</p>
+          {canRetry && (
+            <button
+              type="button"
+              onClick={submitRegistration}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-white text-xs font-bold hover:bg-primary-light transition-colors cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>{isEn ? "Try Again" : "மீண்டும் முயற்சிக்கவும்"}</span>
+            </button>
+          )}
+        </div>
       )}
 
       <Button

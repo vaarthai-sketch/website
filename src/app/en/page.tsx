@@ -9,6 +9,7 @@ import { GoogleReviews } from "@/components/GoogleReviews";
 import { buildMetadata } from '@/lib/seo';
 import { FaqSchema } from '@/components/StructuredData';
 import { ChristmasHeroDecor, ChristmasHeroAnnouncements } from '@/components/ChristmasDecor';
+import { TrackedAnchor } from '@/components/TrackedAnchor';
 
 export const metadata = buildMetadata({
   locale: 'en',
@@ -254,14 +255,16 @@ export default function EnglishHomePage() {
                   {churchConfig.contact.address.street}<br />
                   {churchConfig.contact.address.city}, {churchConfig.contact.address.state} {churchConfig.contact.address.zip}
                 </p>
-                <a 
+                <TrackedAnchor 
                   href={churchConfig.contact.address.mapLink} 
                   target="_blank" 
                   rel="noopener noreferrer"
+                  eventName="get_directions_click"
+                  eventParams={{ placement: "home", language: "en" }}
                   className="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 mt-1 transition-colors"
                 >
                   Get Directions on Map <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                </TrackedAnchor>
               </div>
             </div>
 

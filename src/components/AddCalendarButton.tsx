@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Calendar, Check, ChevronDown } from "lucide-react";
 import { ChurchEvent } from "@/data/events";
+import { trackSecondaryEvent } from "@/lib/analytics";
 
 interface AddCalendarButtonProps {
   event: ChurchEvent;
@@ -58,7 +59,13 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
     endIso
   )}&body=${encodeURIComponent(description)}&location=${encodeURIComponent(location)}`;
 
-  const handleDownloadIcs = () => {
+  const handleDownloadIcs = (provider: "apple_ics" | "outlook_ics") => {
+    trackSecondaryEvent("calendar_add_click", {
+      calendar_provider: provider,
+      event_id: event.id,
+      language: isEn ? "en" : "ta",
+    });
+
     const nowStamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
     const icsContent = [
       "BEGIN:VCALENDAR",
@@ -129,7 +136,14 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              trackSecondaryEvent("calendar_add_click", {
+                calendar_provider: "google_calendar",
+                event_id: event.id,
+                language: isEn ? "en" : "ta",
+              });
+              setOpen(false);
+            }}
             className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-light hover:text-primary transition-colors"
           >
             <span>Google Calendar</span>
@@ -138,7 +152,7 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
           <button
             type="button"
             role="menuitem"
-            onClick={handleDownloadIcs}
+            onClick={() => handleDownloadIcs("apple_ics")}
             className="w-full text-left flex items-center justify-between px-4 py-2.5 hover:bg-neutral-light hover:text-primary transition-colors cursor-pointer"
           >
             <span>Apple Calendar</span>
@@ -149,7 +163,14 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              trackSecondaryEvent("calendar_add_click", {
+                calendar_provider: "outlook_web",
+                event_id: event.id,
+                language: isEn ? "en" : "ta",
+              });
+              setOpen(false);
+            }}
             className="flex items-center justify-between px-4 py-2.5 hover:bg-neutral-light hover:text-primary transition-colors"
           >
             <span>Outlook Web</span>
@@ -158,7 +179,7 @@ export const AddCalendarButton: React.FC<AddCalendarButtonProps> = ({ event, isE
           <button
             type="button"
             role="menuitem"
-            onClick={handleDownloadIcs}
+            onClick={() => handleDownloadIcs("outlook_ics")}
             className="w-full text-left flex items-center justify-between px-4 py-2.5 hover:bg-neutral-light hover:text-primary transition-colors border-t border-border/60 cursor-pointer"
           >
             <span>Outlook Desktop / Other</span>

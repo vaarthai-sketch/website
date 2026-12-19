@@ -8,6 +8,7 @@ import { AddCalendarButton } from "@/components/AddCalendarButton";
 import { EventCountdown } from "@/components/EventCountdown";
 import { JsonLd } from "@/components/JsonLd";
 import { ChristmasHeroDecor, ChristmasVideoStage, ChristmasDayServiceBanner } from "@/components/ChristmasDecor";
+import { TrackedAnchor } from "@/components/TrackedAnchor";
 import { buildMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
@@ -247,14 +248,20 @@ export default async function EnglishEventDetailPage({ params }: PageProps) {
                     </span>
                     <span className="text-stone-900 font-bold block">{displayLocation}</span>
                     {event.mapLink && (
-                      <a
+                      <TrackedAnchor
                         href={event.mapLink}
                         target="_blank"
                         rel="noopener noreferrer"
+                        eventName="get_directions_click"
+                        eventParams={{
+                          placement: "event_detail",
+                          event_id: event.id,
+                          language: "en",
+                        }}
                         className="text-xs font-bold text-primary hover:text-accent inline-flex items-center gap-1 mt-1 transition-colors"
                       >
                         Get Directions on Google Maps <ExternalLink className="w-3 h-3" />
-                      </a>
+                      </TrackedAnchor>
                     )}
                   </div>
                 </div>
@@ -274,12 +281,18 @@ export default async function EnglishEventDetailPage({ params }: PageProps) {
                   </span>
                   <div className="flex flex-wrap items-center gap-3 pt-0.5">
                     {event.contactPhone && (
-                      <a
+                      <TrackedAnchor
                         href={`tel:${event.contactPhone.replace(/\s+/g, "")}`}
+                        eventName="phone_contact_click"
+                        eventParams={{
+                          placement: "event_detail",
+                          event_id: event.id,
+                          language: "en",
+                        }}
                         className="text-xs text-primary hover:text-accent font-semibold inline-flex items-center gap-1 transition-colors"
                       >
                         <Phone className="w-3.5 h-3.5 text-accent" /> {event.contactPhone}
-                      </a>
+                      </TrackedAnchor>
                     )}
                     <a
                       href={`mailto:${event.organizerEmail}`}

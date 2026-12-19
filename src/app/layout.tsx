@@ -95,6 +95,10 @@ export const metadata: Metadata = {
 };
 
 import { ChurchSchema } from "@/components/StructuredData";
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
+
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "G-TW4CKKD3NY";
 
 export default function RootLayout({
   children,
@@ -107,41 +111,33 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} ${kavivanar.variable} ${anekTamil.variable} ${balooThambi.variable} ${muktaMalar.variable} h-full antialiased`}
     >
       <head>
-        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K2M4S6RK"></script>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-K2M4S6RK"></script>
+        {/* Consolidated Google Analytics 4 (gtag.js) initialization — single tag, privacy-safe, SPA-managed page_view */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
   function gtag(){dataLayer.push(arguments);}
+  window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', 'GTM-K2M4S6RK');
-  gtag('config', 'G-1Z56MXX55Z');
+  gtag('set', 'allow_google_signals', false);
+  gtag('set', 'allow_ad_personalization_signals', false);
+  gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)}, {
+    send_page_view: false,
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    allow_enhanced_conversions: false
+  });
 `,
           }}
         />
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-1Z56MXX55Z" strategy="afterInteractive" />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-          
-            gtag('config', 'G-1Z56MXX55Z');
-          `}
-        </Script>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+          strategy="afterInteractive"
+        />
         <script src="https://js.churchcenter.com/modal/v1" async></script>
       </head>
       <body className="min-h-full bg-background text-foreground flex flex-col font-sans">
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K2M4S6RK"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        <AnalyticsTracker />
         <ChurchSchema locale="ta" />
         {/* Skip to Content for screenreaders accessibility */}
         <a href="#main-content" className="skip-link font-bold">
@@ -156,12 +152,6 @@ export default function RootLayout({
         </main>
         
         <Footer />
-        
-        {/* External Tracking Script */}
-        <script 
-          src="https://link.msgsndr.com/js/external-tracking.js"
-          data-tracking-id="tk_b903a2a30b40429aacd86f244ab74dec"
-        ></script>
       </body>
     </html>
   );

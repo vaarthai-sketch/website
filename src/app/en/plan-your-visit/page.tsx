@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { 
-  Calendar, MapPin, Clock, Compass, Info, Check, CheckCircle2, ChevronDown, ChevronUp, Map, Accessibility
+  Calendar, MapPin, Clock, Compass, Info, Check, CheckCircle2, ChevronDown, ChevronUp, Map, Accessibility, RefreshCw
 } from "lucide-react";
 import { churchConfig } from "@/data/config";
 import { Button } from "@/components/Button";
 import { Input, TextArea, Select } from "@/components/Input";
+import { generateSubmissionId, trackPrimaryConversion } from "@/lib/analytics";
 
 export default function EnglishPlanYourVisitPage() {
   // Visitor Form States
@@ -23,6 +24,9 @@ export default function EnglishPlanYourVisitPage() {
   
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [canRetry, setCanRetry] = useState(false);
+  const submissionIdRef = useRef<string | null>(null);
+  const isSubmittingRef = useRef(false);
 
   // Accordion active FAQ state
   const [activeFaqId, setActiveFaqId] = useState<string | null>(null);
@@ -61,101 +65,114 @@ export default function EnglishPlanYourVisitPage() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    if (formStatus === "error") setFormStatus("idle");
+    if (formStatus === "error") {
+      setFormStatus("idle");
+      setCanRetry(false);
+    }
   };
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
+  const submitVisitPlan = async () => {
+    if (isSubmittingRef.current) return;
+
     // Field validations
     if (!formData.name.trim()) {
       setFormStatus("error");
+      setCanRetry(false);
       setErrorMessage("Please enter your full name.");
       return;
     }
     if (!formData.email.trim() || !/^\S+@\S+\.\S+$/.test(formData.email)) {
       setFormStatus("error");
+      setCanRetry(false);
       setErrorMessage("Please enter a valid email address.");
       return;
     }
     if (!formData.phone.trim()) {
       setFormStatus("error");
+      setCanRetry(false);
       setErrorMessage("Please enter your phone number.");
       return;
     }
     if (!formData.plannedDate) {
       setFormStatus("error");
+      setCanRetry(false);
       setErrorMessage("Please select the Sunday date you plan to visit.");
       return;
     }
 
+    isSubmittingRef.current = true;
     setFormStatus("loading");
+    setErrorMessage("");
+    setCanRetry(false);
+
+    if (!submissionIdRef.current) {
+      submissionIdRef.current = generateSubmissionId("visit-en");
+    }
+    const submissionId = submissionIdRef.current;
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      // 1. Submit to FormSubmit
-      const formSubmitPromise = fetch("https://formsubmit.co/ajax/info@vaarthai.org.au", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          _subject: `[Plan Your Visit - EN] New Visitor Registration - ${formData.name} (${formData.plannedDate})`,
-          Name: formData.name,
-          Email: formData.email,
-          Phone: formData.phone,
-          PlannedDate: formData.plannedDate,
-          Adults: formData.adultsCount,
-          Kids: formData.kidsCount,
-          KidsAges: formData.kidsAges || "N/A",
-          SpecialNeeds: formData.specialNeeds || "N/A",
-          SubmittedAt: new Date().toLocaleString("en-AU", { timeZone: "Australia/Sydney" }),
-          _template: "table",
-        }),
-      }).catch((e) => console.warn("Visit FormSubmit warn:", e));
-
-      // 2. Also send to internal server API endpoint
-      const internalApiPromise = fetch("/api/plan-visit", {
+      const response = await fetch("/api/plan-visit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      }).catch((e) => console.warn("Visit API warn:", e));
+        signal: controller.signal,
+        body: JSON.stringify({
+          ...formData,
+          submissionId,
+          language: "en",
+        }),
+      });
 
-      // 3. Submit directly to Google Forms right from browser
-      let googleFormPromise: Promise<any> = Promise.resolve();
-      const actionUrl = process.env.NEXT_PUBLIC_VISIT_GOOGLE_FORM_URL || churchConfig.planVisitForm?.actionUrl;
-      if (actionUrl) {
-        const gData = new URLSearchParams();
-        const eName = process.env.NEXT_PUBLIC_VISIT_ENTRY_NAME || churchConfig.planVisitForm?.entryNameId;
-        const eEmail = process.env.NEXT_PUBLIC_VISIT_ENTRY_EMAIL || churchConfig.planVisitForm?.entryEmailId;
-        const ePhone = process.env.NEXT_PUBLIC_VISIT_ENTRY_PHONE || churchConfig.planVisitForm?.entryPhoneId;
-        const eDate = process.env.NEXT_PUBLIC_VISIT_ENTRY_DATE || churchConfig.planVisitForm?.entryDateId;
-        if (eName) gData.append(eName, formData.name);
-        if (eEmail) gData.append(eEmail, formData.email);
-        if (ePhone) gData.append(ePhone, formData.phone);
-        if (eDate) gData.append(eDate, formData.plannedDate);
-        googleFormPromise = fetch(actionUrl, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "application/x-www-form-urlencoded" },
-          body: gData.toString(),
-        }).catch(() => {});
+      let data: { success?: boolean; saved?: boolean; error?: string } | null = null;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
       }
 
-      await Promise.race([
-        Promise.allSettled([formSubmitPromise, internalApiPromise, googleFormPromise]),
-        new Promise((resolve) => setTimeout(resolve, 1200)),
-      ]);
+      if (!response.ok || !data || data.success !== true || data.saved !== true) {
+        setFormStatus("error");
+        setCanRetry(true);
+        setErrorMessage("We could not confirm your visit registration right now. Your details are still filled in below — please try again.");
+        return;
+      }
 
       setFormStatus("success");
-    } catch (err) {
-      console.error("Visit form error:", err);
+
+      // Fire GA4 primary conversion ONLY after authoritative backend persistence succeeds
+      trackPrimaryConversion(
+        "plan_visit_success",
+        {
+          language: "en",
+          adults_count: Math.max(1, parseInt(formData.adultsCount, 10) || 1),
+          kids_count: Math.max(0, parseInt(formData.kidsCount, 10) || 0),
+        },
+        submissionId
+      );
+    } catch (err: unknown) {
+      const isTimeout = err instanceof Error && err.name === "AbortError";
       setFormStatus("error");
-      setErrorMessage("An error occurred while submitting your visit form. Please try again shortly.");
+      setCanRetry(true);
+      setErrorMessage(
+        isTimeout
+          ? "The request took too long to respond. Your details are preserved — please tap Try Again."
+          : "Network error while submitting your visit registration. Your details are preserved — please try again."
+      );
+    } finally {
+      window.clearTimeout(timeoutId);
+      isSubmittingRef.current = false;
     }
   };
 
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitVisitPlan();
+  };
+
   const resetForm = () => {
+    submissionIdRef.current = null;
     setFormData({
       name: "",
       email: "",
@@ -167,6 +184,7 @@ export default function EnglishPlanYourVisitPage() {
       specialNeeds: ""
     });
     setFormStatus("idle");
+    setCanRetry(false);
   };
 
   return (
@@ -389,9 +407,22 @@ export default function EnglishPlanYourVisitPage() {
                 />
 
                 {formStatus === "error" && (
-                  <p className="text-sm text-error font-semibold" role="alert">
-                    {errorMessage}
-                  </p>
+                  <div
+                    className="rounded-lg border border-red-200 bg-red-50/90 p-3.5 text-sm text-error space-y-2.5"
+                    role="alert"
+                  >
+                    <p className="font-semibold leading-snug">{errorMessage}</p>
+                    {canRetry && (
+                      <button
+                        type="button"
+                        onClick={submitVisitPlan}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-primary text-white text-xs font-bold hover:bg-primary-light transition-colors cursor-pointer"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Try Again</span>
+                      </button>
+                    )}
+                  </div>
                 )}
 
                 <Button 

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { FacebookIcon, YoutubeIcon, TiktokIcon, InstagramIcon, LinkedinIcon } from "@/components/SocialIcons";
 import { churchConfig } from "@/data/config";
+import { trackSecondaryEvent } from "@/lib/analytics";
 
 export const Footer: React.FC = () => {
   const pathname = usePathname();
@@ -134,6 +135,12 @@ export const Footer: React.FC = () => {
               </div>
               <a 
                 href={`tel:${churchConfig.contact.phone.replace(/[^0-9]/g, "")}`}
+                onClick={() =>
+                  trackSecondaryEvent("phone_contact_click", {
+                    placement: "footer",
+                    language: isEnglish ? "en" : "ta",
+                  })
+                }
                 className="flex items-center gap-2 group hover:text-white"
               >
                 <Phone className="w-4 h-4 text-accent shrink-0" />

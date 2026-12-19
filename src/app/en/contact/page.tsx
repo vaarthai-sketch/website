@@ -8,6 +8,7 @@ import { churchConfig } from "@/data/config";
 import { Button } from "@/components/Button";
 import { Input, TextArea, Select } from "@/components/Input";
 import { FacebookIcon, YoutubeIcon } from "@/components/SocialIcons";
+import { trackSecondaryEvent } from "@/lib/analytics";
 
 export default function EnglishContactPage() {
   const [formData, setFormData] = useState({
@@ -169,6 +170,12 @@ export default function EnglishContactPage() {
                     href={churchConfig.contact.address.mapLink} 
                     target="_blank" 
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackSecondaryEvent("get_directions_click", {
+                        placement: "contact_page",
+                        language: "en",
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 text-xs text-primary font-bold hover:text-accent mt-1 transition-colors"
                   >
                     <Navigation className="w-3.5 h-3.5" /> Get Directions on Google Maps
@@ -191,7 +198,16 @@ export default function EnglishContactPage() {
                 <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                 <div>
                   <span className="text-xs text-stone-400 font-bold uppercase tracking-wider block">Phone Number</span>
-                  <a href={`tel:${churchConfig.contact.phone}`} className="text-stone-900 font-medium hover:text-accent">
+                  <a
+                    href={`tel:${churchConfig.contact.phone}`}
+                    onClick={() =>
+                      trackSecondaryEvent("phone_contact_click", {
+                        placement: "contact_page",
+                        language: "en",
+                      })
+                    }
+                    className="text-stone-900 font-medium hover:text-accent"
+                  >
                     {churchConfig.contact.phone}
                   </a>
                 </div>

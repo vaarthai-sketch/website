@@ -23,6 +23,7 @@ import { EventRegistrationForm } from "@/components/EventRegistrationForm";
 import { EventCountdown } from "@/components/EventCountdown";
 import { AddCalendarButton } from "@/components/AddCalendarButton";
 import { getEventsData } from "@/data/events";
+import { trackSecondaryEvent } from "@/lib/analytics";
 
 interface AloneThisChristmasViewProps {
   isEn?: boolean;
@@ -573,6 +574,13 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
                 href={mapLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackSecondaryEvent("get_directions_click", {
+                    placement: "alone_this_christmas",
+                    event_id: "christmas-service-2026",
+                    language: isEn ? "en" : "ta",
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-primary text-primary hover:bg-primary hover:text-white font-bold text-sm transition-colors"
               >
                 <MapPin className="w-4 h-4" />
@@ -633,6 +641,13 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
               <span>{isEn ? "Have a question?" : "கேள்விகள் உள்ளதா?"}</span>
               <a
                 href="tel:0423424948"
+                onClick={() =>
+                  trackSecondaryEvent("phone_contact_click", {
+                    placement: "alone_this_christmas",
+                    event_id: "christmas-service-2026",
+                    language: isEn ? "en" : "ta",
+                  })
+                }
                 className="font-bold text-primary hover:text-accent inline-flex items-center gap-1"
               >
                 <Phone className="w-3.5 h-3.5 text-accent" />
@@ -715,6 +730,13 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackSecondaryEvent("whatsapp_share_click", {
+                    placement: "alone_this_christmas",
+                    event_id: "christmas-service-2026",
+                    language: isEn ? "en" : "ta",
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#1FB858] text-stone-950 font-extrabold text-sm sm:text-base shadow-md transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -727,6 +749,13 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
                 href={facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackSecondaryEvent("facebook_share_click", {
+                    placement: "alone_this_christmas",
+                    event_id: "christmas-service-2026",
+                    language: isEn ? "en" : "ta",
+                  })
+                }
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1877F2] hover:bg-[#1464CC] text-white font-bold text-sm sm:text-base shadow-md transition-colors"
               >
                 <Share2 className="w-4 h-4" />
