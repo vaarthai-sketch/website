@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
   title: "VEC-NL 2026-12 Edition 18 - From the Pastor's Desk",
   description: "When the Guns Fall Silent — “Therefore being justified by faith, we have peace with God through our Lord Jesus Christ.” — Romans 5:1, KJV",
   path: "/pastors-desk",
-  image: "/pastor-desk-hero.jpg",
+  image: "/edition-18-ceasefire.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -64,6 +64,18 @@ export default function PastorsDeskPage() {
                 </h2>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
+
+                  <div className="my-6 rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
+                    <img
+                      src="/edition-18-ceasefire.jpg"
+                      alt="When the Guns Fall Silent — Mother and child looking at a lit Christmas tree beneath protective netting"
+                      width={1672}
+                      height={941}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-auto object-cover max-h-[500px]"
+                    />
+                  </div>
 
                   <p>
                     On 20 December, Reuters reported that Russia and Ukraine had agreed to three 48-hour ceasefires over Christmas, New Year and Orthodox Christmas.

@@ -9,7 +9,7 @@ export const metadata = buildMetadata({
   title: "VEC-NL 2026-12 Edition 18 - போதகர் மேசையிலிருந்து",
   description: "ஆயுதங்கள் மௌனமாகும் போது — விசுவாசத்தினாலே நீதிமான்களாக்கப்பட்ட நாம், நம்முடைய கர்த்தராகிய இயேசு கிறிஸ்துவின் மூலமாய் தேவனோடு சமாதானம் பெற்றிருக்கிறோம் (ரோமர் 5:1).",
   path: "/pastors-desk",
-  image: "/pastor-desk-hero.jpg",
+  image: "/edition-18-ceasefire.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -64,6 +64,18 @@ export default function PastorsDeskPage() {
                 </h2>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
+
+                  <div className="my-6 rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
+                    <img
+                      src="/edition-18-ceasefire.jpg"
+                      alt="ஆயுதங்கள் மௌனமாகும் போது — When the Guns Fall Silent"
+                      width={1672}
+                      height={941}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-auto object-cover max-h-[500px]"
+                    />
+                  </div>
 
                   <p>
                     கிறிஸ்துமஸ், புத்தாண்டு, ஆர்த்தடாக்ஸ் திருச்சபையினர் கொண்டாடும் கிறிஸ்துமஸ் ஆகிய மூன்று தருணங்களிலும் தலா 48 மணி நேரம் போரை நிறுத்திவைக்க ரஷ்யாவும் உக்ரைனும் ஒப்புக்கொண்டுள்ளதாக டிசம்பர் 20 அன்று ராய்ட்டர்ஸ் செய்தி வெளியிட்டது.
