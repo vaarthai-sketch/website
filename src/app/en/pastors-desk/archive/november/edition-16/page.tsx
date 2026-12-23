@@ -203,6 +203,13 @@ export default function EnglishPastorsDeskEdition16Page() {
                   <Link href="/en/pastors-desk" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
                     <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
                     <div>
+                      <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 18</p>
+                      <p className="text-xs text-stone-500">Dec 2026</p>
+                    </div>
+                  </Link>
+                  <Link href="/en/pastors-desk/archive/december/edition-17" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
+                    <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
+                    <div>
                       <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 17</p>
                       <p className="text-xs text-stone-500">Dec 2026</p>
                     </div>

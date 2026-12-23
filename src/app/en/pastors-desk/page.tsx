@@ -6,10 +6,10 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "en",
-  title: "VEC-NL 2026-12 Edition 17 - From the Pastor's Desk",
-  description: "What Culture Are We Embracing This Christmas? — “The Word became flesh and made his dwelling among us.” — John 1:14 (NIV)",
+  title: "VEC-NL 2026-12 Edition 18 - From the Pastor's Desk",
+  description: "When the Guns Fall Silent — “Therefore being justified by faith, we have peace with God through our Lord Jesus Christ.” — Romans 5:1, KJV",
   path: "/pastors-desk",
-  image: "/edition-17-wiri.jpg",
+  image: "/pastor-desk-hero.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -32,13 +32,13 @@ export default function PastorsDeskPage() {
             <span className="h-px w-8 bg-accent/30"></span>
           </div>
           <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-            What Culture Are We Embracing This Christmas?
+            When the Guns Fall Silent
           </h1>
           <p className="text-xl md:text-2xl text-accent font-serif italic mb-8 max-w-2xl mx-auto">
-            Let us celebrate Christmas by living out the culture of Christ!
+            He is Immanuel, God with us — Matthew 1:23
           </p>
           <div className="flex items-center justify-center gap-4 text-sm font-medium text-stone-300">
-            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #017</span>
+            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #018</span>
             <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> December 2026</span>
           </div>
         </div>
@@ -56,145 +56,111 @@ export default function PastorsDeskPage() {
                 
                 <div className="flex items-center gap-2 text-sm text-stone-600 font-bold mb-4 relative z-10">
                   <CalendarIcon className="w-4 h-4" />
-                  <span>From the Pastor&apos;s Desk · VEC-NL · Edition #017 · December 2026</span>
+                  <span>From the Pastor&apos;s Desk · VEC-NL · Edition #018 · December 2026</span>
                 </div>
                 
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 relative z-10 flex items-center gap-2">
-                  What Culture Are We Embracing This Christmas?
+                  When the Guns Fall Silent
                 </h2>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
 
-                  <div className="my-6">
-                    <div className="rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
-                      <img 
-                        src="/edition-17-wiri.jpg" 
-                        alt="Māori cultural performance - Wiri hand movement" 
-                        width={1024}
-                        height={768}
-                        fetchPriority="high"
-                        decoding="async"
-                        className="w-full h-auto object-cover max-h-[500px]" 
-                      />
-                    </div>
-                    <p className="text-right text-xs text-stone-500 mt-2 italic">
-                      Photograph by Tudor Washington Collins, Auckland Museum, via Wikimedia Commons,{" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by/4.0/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline hover:text-primary transition-colors"
-                      >
-                        CC BY 4.0
-                      </a>.
-                    </p>
-                  </div>
-
-                  <p className="font-bold text-primary">
-                    Dear Vaarthai Family,
+                  <p>
+                    On 20 December, Reuters reported that Russia and Ukraine had agreed to three 48-hour ceasefires over Christmas, New Year and Orthodox Christmas.
+                    <sup>
+                      <a href="#news-source" className="text-accent hover:underline font-bold ml-0.5">[1]</a>
+                    </sup>
                   </p>
 
                   <p>
-                    Last week, my family and I visited Auckland, New Zealand, for a short break. One of the highlights of our trip was attending a Māori cultural performance. We learnt so much about their rich cultural heritage, traditions and the values they hold dear.
-                  </p>
-
-                  <p>
-                    One particular experience caught my attention.
-                  </p>
-
-                  <p>
-                    During the performance, we were taught a different way of expressing our appreciation. Instead of applauding by clapping our hands, we were encouraged to raise both hands and gently shake them at the wrists.
+                    Imagine what two quiet nights could mean to a family living through a war. As parents watch their children sleep, I wonder how many will find themselves asking, &ldquo;What happens when the 48 hours are over?&rdquo;
                   </p>
 
                   <p className="font-semibold text-primary">
-                    This traditional Māori hand movement is known as Wiri.
+                    Let us pray for those families and for a just and lasting peace.
                   </p>
 
                   <p>
-                    We gladly followed their instructions!
+                    Last Sunday, we reflected on Jesus as the Prince of Peace. Reading this news made me wonder what we mean when we say there is peace in our homes.
                   </p>
 
-                  <p>
-                    Although it was unfamiliar to us, we were willing to set aside our customary way of expressing appreciation and embrace theirs, even if it was only for a few moments.
-                  </p>
-
-                  <p>
-                    As I reflected on this experience, a question came to my mind.
-                  </p>
-
-                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
-                    <p className="text-lg md:text-xl font-bold text-primary m-0">
-                      If we are willing to embrace the culture of a country we visit for a few days, how willing are we to embrace the culture of the Kingdom to which we belong for eternity?
-                    </p>
+                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-3 text-stone-800 italic">
+                    <p className="m-0">&ldquo;We hardly ever argue these days.&rdquo;</p>
+                    <p className="m-0">&ldquo;That&rsquo;s wonderful! How did you work things out?&rdquo;</p>
+                    <p className="m-0 font-semibold text-primary">&ldquo;Well, we hardly ever speak!&rdquo;</p>
                   </div>
 
-                  <p className="font-semibold text-primary">
-                    Christmas is the extraordinary story of God stepping into our world.
+                  <p>
+                    We might smile at that reply. Yet there is a sadness in knowing that two people who once told each other everything now exchange just one message a year. &ldquo;Merry Christmas.&rdquo;
                   </p>
 
-                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
-                    &ldquo;The Word became flesh and made his dwelling among us.&rdquo;
-                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— John 1:14 (NIV)</footer>
+                  <p>
+                    Out in the fields near Bethlehem, what was the first piece of good news the angel gave the shepherds? A Saviour had been born for them. Then the skies filled with the praises of the heavenly host proclaiming peace on earth (Luke 2:8–14).
+                  </p>
+
+                  <p>
+                    Paul tells us that while we were still His enemies, God reconciled us to Himself through the death of His Son (Romans 5:10). The child laid in the manger died on the cross for our sins and rose again. He is Immanuel, God with us (Matthew 1:23).
+                  </p>
+
+                  <blockquote className="border-l-4 border-accent pl-6 py-3 my-8 bg-stone-50 rounded-r-lg shadow-sm font-bold text-lg text-primary">
+                    &ldquo;Therefore being justified by faith, we have peace with God through our Lord Jesus Christ.&rdquo;
+                    <footer className="text-right text-sm font-bold text-accent mt-3 not-italic">— Romans 5:1, KJV</footer>
                   </blockquote>
 
                   <p>
-                    Jesus entered our world, lived among us, spoke our language, shared our struggles and experienced our humanity.
+                    Dear Vaarthai family, when we send our usual Christmas greeting this year, perhaps there are a few words we could add.
                   </p>
 
-                  <p className="font-medium text-stone-800">
-                    Through His life, He revealed to us the culture of His Kingdom.
-                  </p>
-
-                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-2.5 text-stone-800">
-                    <p className="m-0">Where the world celebrates pride, He demonstrated humility.</p>
-                    <p className="m-0">Where the world seeks revenge, He taught forgiveness.</p>
-                    <p className="m-0">Where the world encourages accumulation, He demonstrated generosity.</p>
-                    <p className="m-0">Where the world creates divisions, He brought reconciliation.</p>
-                    <p className="m-0">Where the world is filled with hostility, He offered peace.</p>
+                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
+                    <p className="text-base md:text-lg font-semibold text-primary m-0 italic">
+                      &ldquo;I was wrong to speak to you like that in front of everyone. I&rsquo;m sorry. Whenever you feel ready to talk, I&rsquo;d like to listen.&rdquo;
+                    </p>
                   </div>
 
                   <p>
-                    This Christmas, we may decorate our homes, exchange gifts, sing carols and gather around beautifully prepared tables.
+                    A reply may take a while. Trust may take longer. Giving someone that time is also an act of love. Where contact would be unsafe, we can keep the boundaries we need and seek support from someone we trust.
                   </p>
 
-                  <p>
-                    But somewhere between the decorations and celebrations, let us pause and ask ourselves,
-                  </p>
-
-                  <p className="font-bold text-primary text-lg md:text-xl">
-                    Have we embraced the culture of the One whose birth we celebrate?
-                  </p>
-
-                  <p>
-                    Perhaps this Christmas is an opportunity to make that long-overdue phone call, mend a broken relationship, forgive someone who has hurt us, welcome someone who feels lonely or extend generosity to someone in need.
-                  </p>
-
-                  <p className="font-semibold text-stone-800">
-                    We changed the way we moved our hands to appreciate their performance. Are we willing to change the way we live to honour our Saviour?
-                  </p>
-
-                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-3">
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      This Sunday, as we continue with Part Four of our Christmas series, <em>His Name Shall Be</em>, we will reflect on Jesus Christ, the Prince of Peace.
+                  <div className="bg-stone-100 p-6 rounded-xl border-l-4 border-primary my-8 space-y-2">
+                    <h3 className="text-base font-bold uppercase tracking-wider text-primary m-0">
+                      Reflection
+                    </h3>
+                    <p className="text-lg font-semibold text-stone-800 m-0">
+                      Is there someone I send a Christmas greeting to every year who is still waiting for an apology from me?
                     </p>
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      May His peace become the culture of our homes, our relationships and our church.
-                    </p>
-                    <p className="text-base md:text-lg font-bold text-primary m-0">
-                      Let us celebrate Christmas by living out the culture of Christ!
+                  </div>
+
+                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-2">
+                    <h3 className="text-base font-bold uppercase tracking-wider text-primary m-0">
+                      Prayer
+                    </h3>
+                    <p className="text-base md:text-lg text-stone-800 m-0 leading-relaxed">
+                      Loving Father, thank You for drawing us back to Yourself through Your Son while we were still far from You. Protect families living through war and bring justice and lasting peace to their lands. Give us the humility to admit when we are wrong and the patience to listen to those we have hurt. May Your peace rule in our homes. In Jesus&rsquo; name, Amen.
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-stone-200">
-                    <p className="mb-1">
-                      With love and prayers,
-                    </p>
                     <p className="font-bold text-primary mb-1">
-                      Ps Weslyn<br />
-                      Vaarthai Evangelical Church
+                      Ps. Weslyn | Vaarthai Evangelical Church
                     </p>
                     <p className="text-sm font-bold text-accent tracking-wider">
-                      Listen | Live | Share
+                      To hear the Word | To live the Word | To carry the Word
+                    </p>
+                  </div>
+
+                  <div id="news-source" className="pt-4 border-t border-stone-200 text-sm text-stone-600 font-sans scroll-mt-24">
+                    <p className="font-bold text-stone-800 mb-1">செய்தி ஆதாரம் | News source</p>
+                    <p className="m-0">
+                      [1] Reuters,{" "}
+                      <a
+                        href="https://www.reuters.com/world/americas/pope-welcomes-christmas-ceasefires-ukraine-urges-just-lasting-peace-2026-12-20/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline hover:text-accent transition-colors"
+                      >
+                        Pope welcomes Christmas ceasefires for Ukraine, urges &lsquo;just and lasting peace&rsquo;
+                      </a>
+                      , 20 December 2026.
                     </p>
                   </div>
 
@@ -202,7 +168,7 @@ export default function PastorsDeskPage() {
                     <iframe 
                       width="100%" 
                       height="100%" 
-                      src="https://www.youtube.com/embed/o9uWKi4JAW4" 
+                      src="https://www.youtube.com/embed/-jtbm5AgqXk" 
                       title="YouTube video player" 
                       loading="lazy"
                       frameBorder="0" 
@@ -229,7 +195,14 @@ export default function PastorsDeskPage() {
                   <Link href="/en/pastors-desk" className="group flex items-start gap-2 p-3 rounded-md bg-stone-50 border border-stone-200 hover:border-accent hover:bg-accent/5 transition-colors">
                     <ChevronRight className="w-4 h-4 text-accent mt-0.5 shrink-0 transition-colors" />
                     <div>
-                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 17</p>
+                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 18</p>
+                      <p className="text-xs text-stone-500">Dec 2026</p>
+                    </div>
+                  </Link>
+                  <Link href="/en/pastors-desk/archive/december/edition-17" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
+                    <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
+                    <div>
+                      <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 17</p>
                       <p className="text-xs text-stone-500">Dec 2026</p>
                     </div>
                   </Link>

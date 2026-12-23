@@ -70,6 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/pastors-desk/archive/october/edition-14',
     '/pastors-desk/archive/october/edition-15',
     '/pastors-desk/archive/november/edition-16',
+    '/pastors-desk/archive/december/edition-17',
   ];
 
   const staticRoutes = staticPaths.flatMap(({ path, changeFrequency, priority }) =>

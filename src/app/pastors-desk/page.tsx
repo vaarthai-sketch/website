@@ -6,10 +6,10 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   locale: "ta",
-  title: "VEC-NL 2026-12 Edition 17 - போதகர் மேசையிலிருந்து",
-  description: "இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன? — “அந்த வார்த்தை மாம்சமாகி, கிருபையினாலும் சத்தியத்தினாலும் நிறைந்தவராய், நமக்குள்ளே வாசம்பண்ணினார்.” — யோவான் 1:14",
+  title: "VEC-NL 2026-12 Edition 18 - போதகர் மேசையிலிருந்து",
+  description: "ஆயுதங்கள் மௌனமாகும் போது — விசுவாசத்தினாலே நீதிமான்களாக்கப்பட்ட நாம், நம்முடைய கர்த்தராகிய இயேசு கிறிஸ்துவின் மூலமாய் தேவனோடு சமாதானம் பெற்றிருக்கிறோம் (ரோமர் 5:1).",
   path: "/pastors-desk",
-  image: "/edition-17-wiri.jpg",
+  image: "/pastor-desk-hero.jpg",
 });
 
 export default function PastorsDeskPage() {
@@ -32,13 +32,13 @@ export default function PastorsDeskPage() {
             <span className="h-px w-8 bg-accent/30"></span>
           </div>
           <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl font-black mb-4 leading-tight">
-            இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன?
+            ஆயுதங்கள் மௌனமாகும் போது
           </h1>
           <p className="text-xl md:text-2xl text-accent font-serif italic mb-8 max-w-2xl mx-auto">
-            கிறிஸ்துமஸைக் கொண்டாடுவோம்! கிறிஸ்துவின் கலாச்சாரத்தை வாழ்ந்து காட்டுவோம்!
+            அவரே இம்மானுவேல், நம்மோடிருக்கிற தேவன் — மத்தேயு 1:23
           </p>
           <div className="flex items-center justify-center gap-4 text-sm font-medium text-stone-300">
-            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #017</span>
+            <span className="bg-white/10 backdrop-blur-sm px-3 py-1 rounded-full border border-white/10">VEC-NL • Edition #018</span>
             <span className="flex items-center gap-1"><CalendarIcon className="w-4 h-4 text-accent" /> டிசம்பர் 2026</span>
           </div>
         </div>
@@ -56,151 +56,110 @@ export default function PastorsDeskPage() {
                 
                 <div className="flex items-center gap-2 text-sm text-stone-600 font-bold mb-4 relative z-10">
                   <CalendarIcon className="w-4 h-4" />
-                  <span>VEC-NL 2026-12 · Edition 17</span>
+                  <span>VEC-NL 2026-12 · Edition 18</span>
                 </div>
                 
                 <h2 className="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 relative z-10 flex items-center gap-2">
-                  இந்தக் கிறிஸ்துமஸில் நாம் ஏற்றுக்கொள்ளும் கலாச்சாரம் என்ன?
+                  ஆயுதங்கள் மௌனமாகும் போது
                 </h2>
                 
                 <div className="prose prose-stone max-w-none text-stone-700 space-y-6 leading-relaxed text-base md:text-lg relative z-10 font-serif">
 
-                  <div className="my-6">
-                    <div className="rounded-xl overflow-hidden shadow-md border-2 border-stone-200">
-                      <img 
-                        src="/edition-17-wiri.jpg" 
-                        alt="Māori cultural performance - Wiri hand movement" 
-                        width={1024}
-                        height={768}
-                        fetchPriority="high"
-                        decoding="async"
-                        className="w-full h-auto object-cover max-h-[500px]" 
-                      />
-                    </div>
-                    <p className="text-right text-xs text-stone-500 mt-2 italic">
-                      Photograph by Tudor Washington Collins, Auckland Museum, via Wikimedia Commons,{" "}
-                      <a
-                        href="https://creativecommons.org/licenses/by/4.0/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline hover:text-primary transition-colors"
-                      >
-                        CC BY 4.0
-                      </a>.
-                    </p>
-                  </div>
-
-                  <p className="font-bold text-primary">
-                    அன்பான வார்த்தை குடும்பத்தினருக்கு,
+                  <p>
+                    கிறிஸ்துமஸ், புத்தாண்டு, ஆர்த்தடாக்ஸ் திருச்சபையினர் கொண்டாடும் கிறிஸ்துமஸ் ஆகிய மூன்று தருணங்களிலும் தலா 48 மணி நேரம் போரை நிறுத்திவைக்க ரஷ்யாவும் உக்ரைனும் ஒப்புக்கொண்டுள்ளதாக டிசம்பர் 20 அன்று ராய்ட்டர்ஸ் செய்தி வெளியிட்டது.
+                    <sup>
+                      <a href="#news-source" className="text-accent hover:underline font-bold ml-0.5">[1]</a>
+                    </sup>
                   </p>
 
                   <p>
-                    கடந்த வாரம் நானும் எனது குடும்பத்தினரும் ஒரு சிறிய விடுமுறைக்காக நியூசிலாந்திலுள்ள ஆக்லாந்து நகரத்திற்குச் சென்றிருந்தோம்.
-                  </p>
-
-                  <p>
-                    எங்கள் பயணத்தின் சிறப்பம்சங்களில் ஒன்று, நியூசிலாந்தின் பூர்வகுடி மக்களான மாவோரி (Māori) இனத்தவரின் பாரம்பரியக் கலைநிகழ்ச்சியைக் கண்டுகளித்தது. அவர்களுடைய செழுமையான கலாச்சாரம், பாரம்பரியம் மற்றும் அவர்கள் போற்றிப் பாதுகாக்கும் விழுமியங்களைக் குறித்து அநேக காரியங்களைக் கற்றுக்கொண்டோம்.
-                  </p>
-
-                  <p>
-                    அதில் ஒரு காரியம் என்னுடைய கவனத்தை வெகுவாக ஈர்த்தது.
-                  </p>
-
-                  <p>
-                    அவர்களுடைய கலைநிகழ்ச்சியைப் பாராட்டுவதற்கு வித்தியாசமான ஒரு முறையை எங்களுக்குக் கற்றுக்கொடுத்தார்கள். வழக்கமாக நாம் செய்வதுபோலக் கைதட்டுவதற்குப் பதிலாக, இரண்டு கைகளையும் உயர்த்தி, மணிக்கட்டுகளை மெதுவாக அசைக்கும்படி கேட்டுக்கொண்டார்கள்.
+                    போருக்கு நடுவே வாழும் ஒரு குடும்பத்திற்கு அந்த இரண்டு நாட்கள் எவ்வளவு அருமையானவை! பிள்ளைகள் இரவில் நிம்மதியாகத் தூங்குவதைப் பார்க்கும் பெற்றோரின் மனதில் ஒரு கேள்வியும் எழக்கூடும். அந்த 48 மணி நேரம் முடிந்த பிறகு என்ன ஆகும்?
                   </p>
 
                   <p className="font-semibold text-primary">
-                    இந்தப் பாரம்பரியக் கை அசைவுக்கு ‘Wiri’ என்று பெயர்.
+                    அந்தக் குடும்பங்களுக்காகவும், அங்கே நீதி நிலைத்து, சமாதானம் நீடிக்கவும் நாம் ஜெபிப்போம்.
                   </p>
 
                   <p>
-                    நாங்களும் அதை மகிழ்ச்சியுடன் செய்தோம்!
+                    கடந்த ஞாயிறன்று இயேசுவைச் சமாதானப் பிரபுவாகத் தியானித்தோம். இந்தச் செய்தியை வாசித்தபோது, நம் வீடுகளில் நாம் சமாதானம் என்று எதைச் சொல்கிறோம் என யோசித்தேன்.
                   </p>
 
-                  <p>
-                    அது எங்களுக்குப் பழக்கமில்லாத ஒன்றாக இருந்தபோதிலும், ஒரு சில நிமிடங்களுக்காவது எங்களுடைய வழக்கத்தை விட்டுவிட்டு, அவர்களுடைய கலாச்சாரத்தை ஏற்றுக்கொள்ளத் தயாராக இருந்தோம்.
-                  </p>
-
-                  <p>
-                    இதைக் குறித்து நான் சிந்தித்துக்கொண்டிருந்தபோது, என்னுடைய உள்ளத்தில் ஒரு கேள்வி எழுந்தது.
-                  </p>
-
-                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
-                    <p className="text-lg md:text-xl font-bold text-primary m-0">
-                      ஒரு சில நாட்கள் மட்டுமே தங்குவதற்காகச் சென்ற ஒரு தேசத்தின் கலாச்சாரத்தை ஏற்றுக்கொள்ள நாம் தயாராக இருக்கிறோமே, நித்திய நித்தியமாக நாம் வாழப்போகும் தேவனுடைய ராஜ்யத்தின் கலாச்சாரத்தை ஏற்றுக்கொள்ள எந்த அளவிற்குத் தயாராக இருக்கிறோம்?
-                    </p>
+                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-3 text-stone-800 italic">
+                    <p className="m-0">&ldquo;இப்போதெல்லாம் எங்களுக்குள் சண்டையே வருவதில்லை.&rdquo;</p>
+                    <p className="m-0">&ldquo;அப்படியா? ரொம்பச் சந்தோஷம்! எப்படிச் சரியானது?&rdquo;</p>
+                    <p className="m-0 font-semibold text-primary">&ldquo;நாங்கள்தான் இப்போது பேசிக்கொள்வதே இல்லையே!&rdquo;</p>
                   </div>
 
-                  <p className="font-semibold text-primary">
-                    தேவன் நம்முடைய உலகத்திற்குள் பிரவேசித்த அற்புதமான நிகழ்வே கிறிஸ்துமஸ்!
+                  <p>
+                    இந்தப் பதில் நமக்குச் சிரிப்பை வரவழைக்கலாம். ஆனால் ஒருகாலத்தில் மனம் விட்டுப் பேசிய இருவருக்கிடையே இப்போது கிறிஸ்துமஸ் வாழ்த்துச் செய்தி மட்டுமே பரிமாறிக்கொள்ளப்படுகிறது என்றால், அந்த மௌனத்திற்குப் பின்னால் எவ்வளவு வேதனை இருக்கும்!
                   </p>
 
-                  <blockquote className="border-l-4 border-accent pl-6 py-2 my-8 bg-stone-50 rounded-r-lg shadow-sm italic text-lg text-stone-800">
-                    &ldquo;அந்த வார்த்தை மாம்சமாகி, கிருபையினாலும் சத்தியத்தினாலும் நிறைந்தவராய், நமக்குள்ளே வாசம்பண்ணினார்.&rdquo;
-                    <footer className="text-right text-sm font-bold text-accent mt-4 not-italic">— யோவான் 1:14</footer>
+                  <p>
+                    பெத்லெகேமுக்கு அருகே மேய்ப்பர்களுக்குத் தேவதூதன் முதலில் அறிவித்த நற்செய்தி என்ன? அவர்களுக்காக இரட்சகர் பிறந்திருக்கிறார் என்பதே. அதைத் தொடர்ந்துதான் பரமசேனையின் திரள் பூமியிலே சமாதானத்தைப் பற்றிப் பாடினார்கள் (லூக்கா 2:8–14).
+                  </p>
+
+                  <p>
+                    நாம் தேவனுக்குச் சத்துருக்களாயிருந்தபோதே, அவருடைய குமாரனின் மரணத்தின் மூலம் அவர் நம்மைத் தம்மோடு ஒப்புரவாக்கினார் (ரோமர் 5:10). தொட்டிலில் கிடத்தப்பட்ட இயேசு நம் பாவங்களுக்காகச் சிலுவையில் மரித்து உயிர்த்தெழுந்தார். அவரே இம்மானுவேல், நம்மோடிருக்கிற தேவன் (மத்தேயு 1:23).
+                  </p>
+
+                  <blockquote className="border-l-4 border-accent pl-6 py-3 my-8 bg-stone-50 rounded-r-lg shadow-sm font-bold text-lg text-primary">
+                    விசுவாசத்தினாலே நீதிமான்களாக்கப்பட்ட நாம், நம்முடைய கர்த்தராகிய இயேசு கிறிஸ்துவின் மூலமாய் தேவனோடு சமாதானம் பெற்றிருக்கிறோம் (ரோமர் 5:1).
                   </blockquote>
 
                   <p>
-                    இயேசு நம்முடைய உலகத்திற்கு வந்தார். நம்மோடு வாழ்ந்தார். நம்முடைய மொழியில் பேசினார். நம்முடைய பாடுகளில் பங்குகொண்டார். மனித வாழ்க்கையின் அனுபவங்களைக் கடந்து சென்றார்.
+                    அன்பான வார்த்தை சபைக் குடும்பமே, இந்தக் கிறிஸ்துமஸ் நாளில் வழக்கம்போல் வாழ்த்துச் செய்தியை அனுப்பும்போது, அதோடு இன்னும் சில வார்த்தைகளைச் சேர்த்து எழுதலாமே!
                   </p>
 
-                  <p className="font-medium text-stone-800">
-                    தம்முடைய வாழ்க்கையின் மூலமாகப் பரலோக ராஜ்யத்தின் கலாச்சாரத்தை நமக்கு வெளிப்படுத்தினார்.
-                  </p>
-
-                  <div className="bg-stone-50 border border-stone-200 rounded-xl p-6 space-y-2.5 text-stone-800">
-                    <p className="m-0">உலகம் பெருமையைக் கொண்டாடியபோது, அவர் தாழ்மையை வெளிப்படுத்தினார்.</p>
-                    <p className="m-0">உலகம் பழிவாங்க விரும்பியபோது, அவர் மன்னிக்கக் கற்றுக்கொடுத்தார்.</p>
-                    <p className="m-0">உலகம் சேர்த்து வைப்பதை ஊக்குவித்தபோது, அவர் தாராளமாகக் கொடுப்பதை வாழ்ந்து காட்டினார்.</p>
-                    <p className="m-0">உலகம் பிரிவினைகளை உருவாக்கியபோது, அவர் ஒப்புரவாக்குதலைக் கொண்டுவந்தார்.</p>
-                    <p className="m-0">உலகம் பகைமையால் நிறைந்திருந்தபோது, அவர் சமாதானத்தை அருளினார்.</p>
+                  <div className="bg-stone-100 p-5 rounded-lg border-l-4 border-primary my-6">
+                    <p className="text-base md:text-lg font-semibold text-primary m-0 italic">
+                      &ldquo;அன்று எல்லாருக்கும் முன்னால் உன்னை அப்படிப் பேசியது என் தவறு. என்னை மன்னித்துவிடு. உனக்கு எப்போது பேச விருப்பமோ, அப்போது நீ சொல்வதைக் கேட்க விரும்புகிறேன்.&rdquo;
+                    </p>
                   </div>
 
                   <p>
-                    இந்தக் கிறிஸ்துமஸ் நாட்களில் நம்முடைய இல்லங்களை அலங்கரிக்கலாம். பரிசுகளைப் பரிமாறிக்கொள்ளலாம். கிறிஸ்துமஸ் பாடல்களைப் பாடலாம். குடும்பமாகவும் நண்பர்களாகவும் கூடிவந்து விருந்துண்டு மகிழலாம்.
+                    பதில் வரத் தாமதமாகலாம். நம்பிக்கை மீண்டும் துளிர்க்கக் காலம் தேவைப்படலாம். மற்றவருக்கு அந்த அவகாசத்தைக் கொடுப்பதும் அன்புதான். நேரடியாகத் தொடர்புகொள்வது பாதுகாப்பாக இல்லையென்றால், தேவையான எல்லைகளைக் காத்துக்கொண்டு, நம்பிக்கைக்குரிய ஒருவரின் உதவியை நாடலாம்.
                   </p>
 
-                  <p>
-                    இந்தக் கொண்டாட்டங்களுக்கு மத்தியில் சற்று நிதானித்து, நம்மை நாமே ஒரு கேள்வி கேட்டுக்கொள்வோம்.
-                  </p>
-
-                  <p className="font-bold text-primary text-lg md:text-xl">
-                    யாருடைய பிறப்பை நாம் கொண்டாடுகிறோமோ, அவருடைய கலாச்சாரத்தை நாம் ஏற்றுக்கொண்டிருக்கிறோமா?
-                  </p>
-
-                  <p>
-                    ஒருவேளை, நீண்ட நாட்களாகப் பேசாமல் இருக்கும் ஒருவரைத் தொலைபேசியில் அழைக்கவும், விரிசலடைந்த உறவைச் சீர்செய்யவும், நம்மைக் காயப்படுத்திய ஒருவரை மன்னிக்கவும், தனிமையில் வாடும் ஒருவரை நம்முடைய இல்லத்திற்கு அழைக்கவும், தேவையிலிருக்கும் ஒருவருக்குத் தாராளமாக உதவவும் இந்தக் கிறிஸ்துமஸ் ஒரு நல்ல தருணமாக அமையலாம்.
-                  </p>
-
-                  <p className="font-semibold text-stone-800">
-                    அவர்களுடைய கலைநிகழ்ச்சியைப் பாராட்டுவதற்காக நம் கைகளின் அசைவுகளை மாற்றிக்கொண்டோம்.<br />
-                    நம் இரட்சகரைக் கனப்படுத்துவதற்காக நம் வாழ்க்கை முறையை மாற்றிக்கொள்ளத் தயாராக இருக்கிறோமா?
-                  </p>
-
-                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-3">
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      இந்த ஞாயிற்றுக்கிழமை, &ldquo;அவர் நாமம்…&rdquo; (His Name Shall Be) என்ற நம்முடைய கிறிஸ்துமஸ் செய்தித் தொடரின் நான்காவது பகுதியில், இயேசு கிறிஸ்துவை &ldquo;சமாதானப்பிரபு&rdquo; என்று தியானிக்க இருக்கிறோம்.
+                  <div className="bg-stone-100 p-6 rounded-xl border-l-4 border-primary my-8 space-y-2">
+                    <h3 className="text-base font-bold uppercase tracking-wider text-primary m-0">
+                      சிந்தனைக்கு
+                    </h3>
+                    <p className="text-lg font-semibold text-stone-800 m-0">
+                      ஒருவரிடம் நான் மன்னிப்புக் கேட்க வேண்டிய இடத்தில், ஒவ்வோர் ஆண்டும் கிறிஸ்துமஸ் வாழ்த்தை மட்டும் அனுப்பிக்கொண்டிருக்கிறேனா?
                     </p>
-                    <p className="text-base md:text-lg font-medium text-stone-800 m-0">
-                      அவருடைய சமாதானமே நம்முடைய இல்லங்களின், உறவுகளின், திருச்சபையின் கலாச்சாரமாக மாறட்டும்!
-                    </p>
-                    <p className="text-base md:text-lg font-bold text-primary m-0">
-                      கிறிஸ்துமஸைக் கொண்டாடுவோம்!<br />
-                      கிறிஸ்துவின் கலாச்சாரத்தை வாழ்ந்து காட்டுவோம்!
+                  </div>
+
+                  <div className="bg-accent/10 p-6 rounded-xl border border-accent/30 my-8 space-y-2">
+                    <h3 className="text-base font-bold uppercase tracking-wider text-primary m-0">
+                      ஜெபம்
+                    </h3>
+                    <p className="text-base md:text-lg text-stone-800 m-0 leading-relaxed">
+                      அன்புள்ள பிதாவே, நாங்கள் உம்மைவிட்டுத் தூரமாயிருந்தபோதே உமது குமாரன் மூலமாக எங்களை உம்மோடு ஒப்புரவாக்கினதற்காக நன்றி. போரின் நடுவே வாழும் குடும்பங்களைக் காத்தருளும். அவர்கள் தேசங்களில் நீதியும் சமாதானமும் நிலைக்கச் செய்யும். எங்கள் தவறுகளை ஒப்புக்கொள்ளத் தாழ்மையையும், நாங்கள் காயப்படுத்தியவர்களின் வேதனையைக் கேட்டறியப் பொறுமையையும் தாரும். எங்கள் இல்லங்களில் உமது சமாதானம் ஆளுகை செய்வதாக. இயேசுவின் நாமத்தில் ஜெபிக்கிறோம், ஆமென்.
                     </p>
                   </div>
 
                   <div className="pt-4 border-t border-stone-200">
-                    <p className="mb-1">
-                      அன்புடனும் ஜெபங்களுடனும்,
-                    </p>
                     <p className="font-bold text-primary mb-1">
-                      போதகர் வெஸ்லின்<br />
-                      வார்த்தை சுவிசேஷத் திருச்சபை
+                      Ps. Weslyn | Vaarthai Evangelical Church
                     </p>
                     <p className="text-sm font-bold text-accent tracking-wider">
                       கேட்போம் | வாழ்வோம் | பகிர்வோம்
+                    </p>
+                  </div>
+
+                  <div id="news-source" className="pt-4 border-t border-stone-200 text-sm text-stone-600 font-sans scroll-mt-24">
+                    <p className="font-bold text-stone-800 mb-1">செய்தி ஆதாரம் | News source</p>
+                    <p className="m-0">
+                      [1] Reuters,{" "}
+                      <a
+                        href="https://www.reuters.com/world/americas/pope-welcomes-christmas-ceasefires-ukraine-urges-just-lasting-peace-2026-12-20/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-primary underline hover:text-accent transition-colors"
+                      >
+                        Pope welcomes Christmas ceasefires for Ukraine, urges &lsquo;just and lasting peace&rsquo;
+                      </a>
+                      , 20 December 2026.
                     </p>
                   </div>
 
@@ -208,7 +167,7 @@ export default function PastorsDeskPage() {
                     <iframe 
                       width="100%" 
                       height="100%" 
-                      src="https://www.youtube.com/embed/o9uWKi4JAW4" 
+                      src="https://www.youtube.com/embed/-jtbm5AgqXk" 
                       title="YouTube video player" 
                       loading="lazy"
                       frameBorder="0" 
@@ -235,7 +194,14 @@ export default function PastorsDeskPage() {
                   <Link href="/pastors-desk" className="group flex items-start gap-2 p-3 rounded-md bg-stone-50 border border-stone-200 hover:border-accent hover:bg-accent/5 transition-colors">
                     <ChevronRight className="w-4 h-4 text-accent mt-0.5 shrink-0 transition-colors" />
                     <div>
-                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 17</p>
+                      <p className="text-sm font-medium text-stone-900 font-bold group-hover:text-primary transition-colors">Edition 18</p>
+                      <p className="text-xs text-stone-500">Dec 2026</p>
+                    </div>
+                  </Link>
+                  <Link href="/pastors-desk/archive/december/edition-17" className="group flex items-start gap-2 p-3 rounded-md hover:bg-stone-50 transition-colors">
+                    <ChevronRight className="w-4 h-4 text-stone-400 group-hover:text-accent mt-0.5 shrink-0 transition-colors" />
+                    <div>
+                      <p className="text-sm font-medium text-stone-700 group-hover:text-primary transition-colors">Edition 17</p>
                       <p className="text-xs text-stone-500">Dec 2026</p>
                     </div>
                   </Link>
