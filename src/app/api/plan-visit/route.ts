@@ -139,6 +139,44 @@ async function failResponse(params: {
   );
 }
 
+function getSafeHost(rawUrl?: string): string | null {
+  if (!rawUrl) return null;
+  try {
+    return new URL(rawUrl).hostname;
+  } catch {
+    return "invalid_url";
+  }
+}
+
+/**
+ * Read-only health/configuration diagnostic (exposes zero secrets, URLs, or PII).
+ */
+export async function GET() {
+  const sheetsUrl = process.env.GOOGLE_SHEETS_VISIT_WEBHOOK_URL?.trim();
+  const hasResend = Boolean(process.env.RESEND_API_KEY?.trim());
+  const customUrl = process.env.PLAN_VISIT_FORMSUBMIT_URL?.trim();
+
+  const backend = sheetsUrl
+    ? "google_sheets_webhook"
+    : hasResend
+      ? "resend_email"
+      : customUrl
+        ? "custom_webhook"
+        : "none";
+
+  return NextResponse.json({
+    ok: backend !== "none",
+    configured: backend !== "none",
+    backend,
+    webhookHost: sheetsUrl
+      ? getSafeHost(sheetsUrl)
+      : customUrl
+        ? getSafeHost(customUrl)
+        : null,
+    alertingConfigured: Boolean(process.env.ALERT_WEBHOOK_URL?.trim()),
+  });
+}
+
 export async function POST(request: Request) {
   const startedAt = Date.now();
 

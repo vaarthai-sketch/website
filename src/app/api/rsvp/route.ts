@@ -77,6 +77,29 @@ async function failResponse(params: {
   );
 }
 
+/**
+ * Read-only health/configuration diagnostic (exposes zero secrets, URLs, or PII).
+ */
+export async function GET() {
+  const webhookUrl =
+    process.env.GOOGLE_SHEETS_RSVP_WEBHOOK_URL?.trim() ||
+    DEFAULT_RSVP_WEBHOOK_URL;
+  let webhookHost: string | null = null;
+  try {
+    webhookHost = new URL(webhookUrl).hostname;
+  } catch {
+    webhookHost = "invalid_url";
+  }
+  return NextResponse.json({
+    ok: true,
+    configured: true,
+    backend: "google_sheets_rsvp_webhook",
+    webhookHost,
+    usingCustomEnvWebhook: Boolean(process.env.GOOGLE_SHEETS_RSVP_WEBHOOK_URL?.trim()),
+    alertingConfigured: Boolean(process.env.ALERT_WEBHOOK_URL?.trim()),
+  });
+}
+
 export async function POST(request: Request) {
   const startedAt = Date.now();
 

@@ -24,6 +24,7 @@ export default function EnglishPlanYourVisitPage() {
   
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [canRetry, setCanRetry] = useState(false);
   const submissionIdRef = useRef<string | null>(null);
   const isSubmittingRef = useRef(false);
@@ -103,6 +104,7 @@ export default function EnglishPlanYourVisitPage() {
     isSubmittingRef.current = true;
     setFormStatus("loading");
     setErrorMessage("");
+    setErrorCode(null);
     setCanRetry(false);
 
     if (!submissionIdRef.current) {
@@ -125,7 +127,7 @@ export default function EnglishPlanYourVisitPage() {
         }),
       });
 
-      let data: { success?: boolean; saved?: boolean; error?: string } | null = null;
+      let data: { success?: boolean; saved?: boolean; error?: string; errorCode?: string } | null = null;
       try {
         data = await response.json();
       } catch {
@@ -135,6 +137,7 @@ export default function EnglishPlanYourVisitPage() {
       if (!response.ok || !data || data.success !== true || data.saved !== true) {
         setFormStatus("error");
         setCanRetry(true);
+        setErrorCode(data?.errorCode || `HTTP_${response.status}`);
         setErrorMessage("We could not confirm your visit registration right now. Your details are still filled in below — please try again.");
         return;
       }
@@ -155,6 +158,7 @@ export default function EnglishPlanYourVisitPage() {
       const isTimeout = err instanceof Error && err.name === "AbortError";
       setFormStatus("error");
       setCanRetry(true);
+      setErrorCode(isTimeout ? "CLIENT_TIMEOUT" : "CLIENT_NETWORK_ERROR");
       setErrorMessage(
         isTimeout
           ? "The request took too long to respond. Your details are preserved — please tap Try Again."
@@ -412,6 +416,11 @@ export default function EnglishPlanYourVisitPage() {
                     role="alert"
                   >
                     <p className="font-semibold leading-snug">{errorMessage}</p>
+                    {errorCode && (
+                      <p className="text-xs font-mono text-red-700/80" data-error-code={errorCode}>
+                        Reference code: {errorCode}
+                      </p>
+                    )}
                     {canRetry && (
                       <button
                         type="button"

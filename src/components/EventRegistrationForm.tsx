@@ -34,6 +34,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [canRetry, setCanRetry] = useState(false);
   const [rsvpCode, setRsvpCode] = useState("");
   const submissionIdRef = useRef<string | null>(null);
@@ -77,6 +78,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
     isSubmittingRef.current = true;
     setStatus("loading");
     setErrorMessage("");
+    setErrorCode(null);
     setCanRetry(false);
 
     // Keep the same submissionId and random code across retries to prevent duplicate records
@@ -120,6 +122,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
         saved?: boolean;
         rsvpCode?: string;
         error?: string;
+        errorCode?: string;
       } | null = null;
 
       try {
@@ -131,6 +134,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
       if (!response.ok || !data || data.success !== true || data.saved !== true) {
         setStatus("error");
         setCanRetry(true);
+        setErrorCode(data?.errorCode || `HTTP_${response.status}`);
         setErrorMessage(
           isEn
             ? "We could not confirm your RSVP right now. Your details are still filled in below — please try again."
@@ -163,6 +167,7 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
       const isTimeout = error instanceof Error && error.name === "AbortError";
       setStatus("error");
       setCanRetry(true);
+      setErrorCode(isTimeout ? "CLIENT_TIMEOUT" : "CLIENT_NETWORK_ERROR");
       setErrorMessage(
         isTimeout
           ? isEn
@@ -392,6 +397,11 @@ export const EventRegistrationForm: React.FC<EventRegistrationFormProps> = ({
           role="alert"
         >
           <p className="font-semibold leading-snug">{errorMessage}</p>
+          {errorCode && (
+            <p className="text-xs font-mono text-red-700/80" data-error-code={errorCode}>
+              Reference code: {errorCode}
+            </p>
+          )}
           {canRetry && (
             <button
               type="button"
