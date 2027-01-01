@@ -18,7 +18,6 @@ import {
   ArrowDown,
   MessageCircle,
 } from "lucide-react";
-import { ChristmasHeroDecor } from "@/components/ChristmasDecor";
 import { EventRegistrationForm } from "@/components/EventRegistrationForm";
 import { EventCountdown } from "@/components/EventCountdown";
 import { AddCalendarButton } from "@/components/AddCalendarButton";
@@ -124,7 +123,6 @@ export const AloneThisChristmasView: React.FC<AloneThisChristmasViewProps> = ({
           className="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none"
         />
         <div className="absolute inset-0 bg-gradient-to-br from-[#3B0816]/90 via-[#1E0810]/85 to-[#0B291B]/92"></div>
-        <ChristmasHeroDecor size="large" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Quick Language Switcher Pill */}

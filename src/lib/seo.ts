@@ -21,7 +21,7 @@ export function buildMetadata({
   path,
   title,
   description,
-  image = '/opengraph-image.jpg?v=christmas2026',
+  image = '/opengraph-image.jpg?v=2027',
 }: {
   locale: Locale;
   path: string;
