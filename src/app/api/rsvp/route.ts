@@ -1,4 +1,9 @@
 import { NextResponse } from "next/server";
+import {
+  logRegistrationEvent,
+  notifyRegistrationFailure,
+  type RegistrationErrorCode,
+} from "@/lib/registrationTelemetry";
 
 // Google Apps Script Web App URL (authoritative persistence: logs RSVP to Google Sheet + confirmation email)
 const DEFAULT_RSVP_WEBHOOK_URL =
@@ -37,16 +42,55 @@ async function fetchWithTimeout(
   }
 }
 
+async function failResponse(params: {
+  status: number;
+  errorCode: RegistrationErrorCode;
+  error: string;
+  submissionId?: string;
+  startedAt: number;
+  upstreamStatus?: number;
+  detail?: string;
+}) {
+  const entry = {
+    route: "/api/rsvp" as const,
+    outcome: "failure" as const,
+    httpStatus: params.status,
+    errorCode: params.errorCode,
+    backend: "google_sheets_rsvp_webhook",
+    submissionId: params.submissionId,
+    durationMs: Date.now() - params.startedAt,
+    upstreamStatus: params.upstreamStatus,
+    detail: params.detail,
+  };
+  logRegistrationEvent(entry);
+  if (params.status >= 500) {
+    await notifyRegistrationFailure(entry);
+  }
+  return NextResponse.json(
+    {
+      success: false,
+      saved: false,
+      errorCode: params.errorCode,
+      error: params.error,
+    },
+    { status: params.status }
+  );
+}
+
 export async function POST(request: Request) {
+  const startedAt = Date.now();
+
   try {
     let body: Record<string, unknown>;
     try {
       body = await request.json();
     } catch {
-      return NextResponse.json(
-        { success: false, saved: false, error: "Invalid JSON payload." },
-        { status: 400 }
-      );
+      return failResponse({
+        status: 400,
+        errorCode: "INVALID_JSON",
+        error: "Invalid JSON payload.",
+        startedAt,
+      });
     }
 
     const rsvpCode = String(body.rsvpCode || "").trim();
@@ -63,14 +107,13 @@ export async function POST(request: Request) {
     const meetAtEntrance = Boolean(body.meetAtEntrance);
 
     if (!name || !email || !/^\S+@\S+\.\S+$/.test(email)) {
-      return NextResponse.json(
-        {
-          success: false,
-          saved: false,
-          error: "A valid name and email address are required.",
-        },
-        { status: 400 }
-      );
+      return failResponse({
+        status: 400,
+        errorCode: "VALIDATION_ERROR",
+        error: "A valid name and email address are required.",
+        submissionId,
+        startedAt,
+      });
     }
 
     pruneOldSubmissions();
@@ -78,6 +121,13 @@ export async function POST(request: Request) {
     // Prevent duplicate registrations during retries using submissionId
     if (submissionId && recentSubmissions.has(submissionId)) {
       const existing = recentSubmissions.get(submissionId)!;
+      logRegistrationEvent({
+        route: "/api/rsvp",
+        outcome: "duplicate",
+        httpStatus: 200,
+        submissionId,
+        durationMs: Date.now() - startedAt,
+      });
       return NextResponse.json({
         success: true,
         saved: true,
@@ -93,7 +143,8 @@ export async function POST(request: Request) {
     });
 
     const webhookUrl =
-      process.env.GOOGLE_SHEETS_RSVP_WEBHOOK_URL || DEFAULT_RSVP_WEBHOOK_URL;
+      process.env.GOOGLE_SHEETS_RSVP_WEBHOOK_URL?.trim() ||
+      DEFAULT_RSVP_WEBHOOK_URL;
 
     // 1. Authoritative persistence via Google Sheets / Apps Script webhook
     try {
@@ -124,18 +175,15 @@ export async function POST(request: Request) {
 
       const rawText = await webhookRes.text();
       if (!webhookRes.ok) {
-        console.error(
-          `RSVP webhook HTTP error ${webhookRes.status}:`,
-          rawText.slice(0, 300)
-        );
-        return NextResponse.json(
-          {
-            success: false,
-            saved: false,
-            error: "Could not save your RSVP right now. Please try again.",
-          },
-          { status: 502 }
-        );
+        return failResponse({
+          status: 502,
+          errorCode: "UPSTREAM_HTTP_ERROR",
+          error: "Could not save your RSVP right now. Please try again.",
+          submissionId,
+          startedAt,
+          upstreamStatus: webhookRes.status,
+          detail: `RSVP webhook HTTP ${webhookRes.status}`,
+        });
       }
 
       // Inspect JSON error responses (Apps Script sometimes returns HTTP 200 with { result: "error" })
@@ -149,48 +197,46 @@ export async function POST(request: Request) {
             parsed.status === "error" ||
             Boolean(parsed.error))
         ) {
-          console.error("RSVP webhook reported application error:", parsed);
-          return NextResponse.json(
-            {
-              success: false,
-              saved: false,
-              error: "Registration could not be saved. Please try again.",
-            },
-            { status: 502 }
-          );
+          return failResponse({
+            status: 502,
+            errorCode: "UPSTREAM_APP_ERROR",
+            error: "Registration could not be saved. Please try again.",
+            submissionId,
+            startedAt,
+            upstreamStatus: webhookRes.status,
+            detail: "RSVP webhook reported application error",
+          });
         }
       } catch {
         // Non-JSON 2xx response (e.g. plain text "OK"); reject obvious HTML error pages
-        if (/<html/i.test(rawText) && /(error|exception|not found|denied)/i.test(rawText)) {
-          console.error("RSVP webhook returned HTML error page");
-          return NextResponse.json(
-            {
-              success: false,
-              saved: false,
-              error: "Registration service returned an invalid response. Please try again.",
-            },
-            { status: 502 }
-          );
+        if (
+          /<html/i.test(rawText) &&
+          /(error|exception|not found|denied|script function not found)/i.test(rawText)
+        ) {
+          return failResponse({
+            status: 502,
+            errorCode: "UPSTREAM_APP_ERROR",
+            error:
+              "Registration service returned an invalid response. Please try again.",
+            submissionId,
+            startedAt,
+            upstreamStatus: webhookRes.status,
+            detail: "RSVP webhook returned HTML error page",
+          });
         }
       }
     } catch (err: unknown) {
       const isTimeout = err instanceof Error && err.name === "AbortError";
-      console.error(
-        isTimeout
-          ? "RSVP webhook timed out"
-          : "Failed to call GOOGLE_SHEETS_RSVP_WEBHOOK_URL:",
-        err
-      );
-      return NextResponse.json(
-        {
-          success: false,
-          saved: false,
-          error: isTimeout
-            ? "The registration request timed out. Please try again."
-            : "Network error while saving your RSVP. Please try again.",
-        },
-        { status: isTimeout ? 504 : 502 }
-      );
+      return failResponse({
+        status: isTimeout ? 504 : 502,
+        errorCode: isTimeout ? "UPSTREAM_TIMEOUT" : "UPSTREAM_NETWORK_ERROR",
+        error: isTimeout
+          ? "The registration request timed out. Please try again."
+          : "Network error while saving your RSVP. Please try again.",
+        submissionId,
+        startedAt,
+        detail: err instanceof Error ? err.message : "Unknown fetch error",
+      });
     }
 
     // Record idempotency key immediately after authoritative persistence succeeds
@@ -201,18 +247,22 @@ export async function POST(request: Request) {
       });
     }
 
-    // 2. Optional backup notification emails via FormSubmit (must NOT fail an already saved registration)
+    // 2. Optional backup notification webhooks ONLY if explicitly configured via env
+    // (formsubmit.co is offline/NXDOMAIN so dead default calls have been removed)
     let notificationWarning = false;
     const disableOptionalNotifications =
       process.env.DISABLE_OPTIONAL_NOTIFICATIONS === "true";
+    const optionalNotifyUrls = [
+      process.env.RSVP_FORMSUBMIT_PASTOR_URL?.trim(),
+      process.env.RSVP_FORMSUBMIT_INFO_URL?.trim(),
+    ].filter((u): u is string => Boolean(u));
 
-    if (!disableOptionalNotifications) {
+    if (!disableOptionalNotifications && optionalNotifyUrls.length > 0) {
       const entranceTag = meetAtEntrance ? " [Meet at Entrance]" : "";
       const payload = {
         _subject: `Event RSVP [${rsvpCode}]${entranceTag}: ${totalHeadcount} guests (${adults} Adults, ${children} Children) - ${name}`,
         _template: "table",
         _replyto: email,
-        _cc: "info@vaarthai.org.au",
         RSVP_CheckIn_Code: rsvpCode,
         Event: eventTitle,
         Name: name,
@@ -228,52 +278,47 @@ export async function POST(request: Request) {
         Submitted_At_Brisbane: brisbaneTime,
       };
 
-      const headers = {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Origin: "https://www.vaarthai.org.au",
-        Referer: `https://www.vaarthai.org.au/events/${eventId}`,
-      };
-
-      const pastorNotifyUrl =
-        process.env.RSVP_FORMSUBMIT_PASTOR_URL ||
-        "https://formsubmit.co/ajax/pastor@vaarthai.org.au";
-      const infoNotifyUrl =
-        process.env.RSVP_FORMSUBMIT_INFO_URL ||
-        "https://formsubmit.co/ajax/info@vaarthai.org.au";
-
-      const notificationResults = await Promise.allSettled([
-        fetchWithTimeout(
-          pastorNotifyUrl,
-          {
-            method: "POST",
-            headers,
-            body: JSON.stringify(payload),
-          },
-          NOTIFICATION_TIMEOUT_MS
-        ),
-        fetchWithTimeout(
-          infoNotifyUrl,
-          {
-            method: "POST",
-            headers,
-            body: JSON.stringify({
-              ...payload,
-              _cc: "pastor@vaarthai.org.au",
-            }),
-          },
-          NOTIFICATION_TIMEOUT_MS
-        ),
-      ]);
+      const notificationResults = await Promise.allSettled(
+        optionalNotifyUrls.map((url) =>
+          fetchWithTimeout(
+            url,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(payload),
+            },
+            NOTIFICATION_TIMEOUT_MS
+          )
+        )
+      );
 
       const anyNotificationFailed = notificationResults.some(
         (r) => r.status === "rejected" || (r.status === "fulfilled" && !r.value.ok)
       );
       if (anyNotificationFailed) {
         notificationWarning = true;
-        console.warn("RSVP saved, but optional backup notification had a non-fatal error.");
+        logRegistrationEvent({
+          route: "/api/rsvp",
+          outcome: "warning",
+          httpStatus: 200,
+          backend: "optional_notification",
+          submissionId,
+          detail: "RSVP saved, optional backup notification failed",
+        });
       }
     }
+
+    logRegistrationEvent({
+      route: "/api/rsvp",
+      outcome: "success",
+      httpStatus: 200,
+      backend: "google_sheets_rsvp_webhook",
+      submissionId,
+      durationMs: Date.now() - startedAt,
+    });
 
     return NextResponse.json({
       success: true,
@@ -285,10 +330,12 @@ export async function POST(request: Request) {
       message: "RSVP recorded successfully.",
     });
   } catch (error) {
-    console.error("Error processing RSVP:", error);
-    return NextResponse.json(
-      { success: false, saved: false, error: "Internal Server Error" },
-      { status: 500 }
-    );
+    return failResponse({
+      status: 500,
+      errorCode: "INTERNAL_ERROR",
+      error: "Internal Server Error",
+      startedAt,
+      detail: error instanceof Error ? error.message : "Unhandled exception",
+    });
   }
 }

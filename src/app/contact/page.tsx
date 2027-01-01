@@ -85,16 +85,16 @@ export default function ContactPage() {
         body: JSON.stringify(formData),
       }).catch((e) => console.warn("Contact API warn:", e));
 
-      // 3. Submit directly to Google Forms if configured (which can auto-email info@vaarthai.org.au!)
+      // 3. Submit directly to Google Forms if configured via env
       let googleFormPromise: Promise<any> = Promise.resolve();
-      const actionUrl = process.env.NEXT_PUBLIC_CONTACT_GOOGLE_FORM_URL || churchConfig.contactForm?.actionUrl;
+      const actionUrl = process.env.NEXT_PUBLIC_CONTACT_GOOGLE_FORM_URL;
       if (actionUrl) {
         const gData = new URLSearchParams();
-        const eName = process.env.NEXT_PUBLIC_CONTACT_ENTRY_NAME || churchConfig.contactForm?.entryNameId;
-        const eEmail = process.env.NEXT_PUBLIC_CONTACT_ENTRY_EMAIL || churchConfig.contactForm?.entryEmailId;
-        const eDept = process.env.NEXT_PUBLIC_CONTACT_ENTRY_DEPT || churchConfig.contactForm?.entryDepartmentId;
-        const eSubj = process.env.NEXT_PUBLIC_CONTACT_ENTRY_SUBJECT || churchConfig.contactForm?.entrySubjectId;
-        const eMsg = process.env.NEXT_PUBLIC_CONTACT_ENTRY_MESSAGE || churchConfig.contactForm?.entryMessageId;
+        const eName = process.env.NEXT_PUBLIC_CONTACT_ENTRY_NAME;
+        const eEmail = process.env.NEXT_PUBLIC_CONTACT_ENTRY_EMAIL;
+        const eDept = process.env.NEXT_PUBLIC_CONTACT_ENTRY_DEPT;
+        const eSubj = process.env.NEXT_PUBLIC_CONTACT_ENTRY_SUBJECT;
+        const eMsg = process.env.NEXT_PUBLIC_CONTACT_ENTRY_MESSAGE;
         if (eName) gData.append(eName, formData.name);
         if (eEmail) gData.append(eEmail, formData.email);
         if (eDept) gData.append(eDept, formData.department);

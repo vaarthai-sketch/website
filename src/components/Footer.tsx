@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
@@ -12,7 +12,11 @@ export const Footer: React.FC = () => {
   const pathname = usePathname();
   const isEnglish = pathname === "/en" || pathname?.startsWith("/en/");
   const basePrefix = isEnglish ? "/en" : "";
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2027);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   const socialIcons = {
     facebook: <FacebookIcon className="w-5 h-5" />,
@@ -198,7 +202,7 @@ export const Footer: React.FC = () => {
 
         {/* Divider & Copyright */}
         <div className="border-t border-[#1E293B] mt-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-          <p>© {currentYear} {churchConfig.name}. All rights reserved.</p>
+          <p>© <span suppressHydrationWarning>{currentYear}</span> {churchConfig.name}. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href={`${basePrefix}/privacy`} className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href={`${basePrefix}/terms`} className="hover:text-white transition-colors">Terms of Use</Link>
